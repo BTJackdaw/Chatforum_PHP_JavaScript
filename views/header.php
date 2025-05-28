@@ -28,7 +28,7 @@
           else 
           {
             // Om användaren inte är inloggad visas en registrera/logga in "knapp" i banderollen
-            echo '<li><a href="./Login.php">Register/Login</a></li>';
+            echo '<li><a href="./login.php">Register/Login</a></li>';
           }
         ?>
       </ul>
