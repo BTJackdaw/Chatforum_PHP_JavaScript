@@ -21,13 +21,38 @@ include 'views/header.php';
                 var password = $("#register-password").val();
                 var repPassword = $("#register-repPassword").val();
                 var submit = $("#register-btn").val();
-                $(".form-message").load("/php/register-process.php", {
-                    username: username,
-                    email: email,
-                    password: password,
-                    repPassword: repPassword,
-                    submit: submit
-                });
+
+                function validRegisterInput(username, email, password, repPassword){
+                        let validEmail = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
+                        let validPassword = /[(?=.*\d){7,}]/;
+                        let validUsername = /{6,20}/;
+
+                        if(!validUsername.test(username)){
+                            <span class='form-message'>Username needs to contain at least 6 characters and at most 20 characters! </span>
+                        }
+    
+                        if(password !== repPassword){
+                            <span class='form-message'>The password must match the repeated password!</span>
+                        }
+
+                        if(!validEmail.test(email)){
+                            <span class='form-message'>Fill in all fields!</span>
+                        }
+
+                        if(!validPassword.test(password)){
+                            <span class='form-message'>Password must be 7 characters or longer, and contain one number! </span>
+                        }
+                        
+                        if(validUsername == true && password === repPassword && validEmail == true && validPassword == true){
+                            $(".form-message").load("register-validateProcess.php", {
+                            username: username,
+                            email: email,
+                            password: password,
+                            repPassword: repPassword,
+                            submit: submit
+                            });
+                        }
+                }
             });
         });
     </script>
@@ -35,9 +60,9 @@ include 'views/header.php';
 </head>
 <body>
      <div class="form-box" id="register-form">
-            <form action="">
+            <form action="register-validateProcess.php" method="POST">
                 <h2>Register</h2>
-                <label for="username">Username</label>
+                <label for="username">Username:</label>
                 <input id="register-username" type="text" name="username" placeholder="Username123" required>
                 <br>
                 <label for="email">E-mail: </label>
@@ -51,7 +76,7 @@ include 'views/header.php';
                 <br> <br> <br> 
                 <button id="register-btn" type="submit" name="registerBtn">Register</button>
                 <p class="form-message"></p>
-                <p> Already have an account? <a href="login.html">Login here!</a></p>
+                <p> Already have an account? <a href="login.php">Login here!</a></p>
             </form>
         </div>
 </body>

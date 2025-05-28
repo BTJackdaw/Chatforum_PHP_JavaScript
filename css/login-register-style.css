@@ -5,7 +5,7 @@
     font-family: 'Courier New', Courier, monospace;
 }
 
-/* Custom property */
+/* Custom property aka. shortcuts to a specific color */
 :root {
     --pink-color: #c300fe;
     --organge-color: #dd8117;
