@@ -8,7 +8,7 @@ include 'views/header.php';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title> Clarinect - Register</title>
-    <link rel="stylesheet" href="css/login-register-style.css">
+    <link rel="stylesheet" href="../css/login-register-style.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 
         <script>
@@ -25,7 +25,7 @@ include 'views/header.php';
                 function validRegisterInput(username, email, password, repPassword){
                         let validEmail = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
                         let validPassword = /[(?=.*\d){7,}]/;
-                        let validUsername = /{6,20}/;
+                        let validUsername = /^(?=.*[A-Z]){6,20}/;
 
                         if(!validUsername.test(username)){
                             <span class='form-message'>Username needs to contain at least 6 characters and at most 20 characters! </span>

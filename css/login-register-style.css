@@ -8,8 +8,8 @@
 /* Custom property aka. shortcuts to a specific color */
 :root {
     --pink-color: #c300fe;
-    --organge-color: #dd8117;
-    --light-organge-color: #f3a54b;
+    --orange-color: #dd8117;
+    --light-orange-color: #f3a54b;
     --dark-orange-color: #da7604;
 }
 
@@ -20,7 +20,7 @@ body {
     min-height: 100vh;
     background-image: linear-gradient(
         to right,
-         var(--organge-color) 0%,
+         var(--orange-color) 0%,
          var(--pink-color) 70%
     );
     color: #333;
@@ -66,7 +66,7 @@ text-align: center;
 button{
     width: 100%;
     padding: 12px;
-    background: var(--organge-color);
+    background: var(--orange-color);
     border-radius: 6px;
     border: none;
     cursor: pointer;

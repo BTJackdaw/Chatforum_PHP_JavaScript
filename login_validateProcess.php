@@ -16,6 +16,7 @@ if(isset($_POST['submit'])){ // Checks if we have a POST method called submit (a
 }
 else{
     echo "There was an error!";
+    var_dump($_POST);
 }
 
 ?>

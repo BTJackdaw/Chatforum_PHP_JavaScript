@@ -1,0 +1,114 @@
+/* Custom property aka. shortcuts to a specific color */
+:root {
+    --pink-color: #c300fe;
+    --orange-color: #dd8117;
+    --light-orange-color: #f3a54b;
+    --dark-orange-color: #da7604;
+}
+
+/* The whole website */
+html, body{
+    height: 100%;
+    margin: 0;
+}
+
+/* Only the elements in body */
+body {
+    background-color: #f5b5f0;
+    display: flex;
+    flex-direction: column;
+}
+
+/* HEADER */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 50px;
+    background-image: linear-gradient(
+        to right,
+        var(--pink-color) 5%,
+        var(--light-orange-color) 100%
+    );
+    font-size: 1.5rem;
+    color: white;
+}
+
+/* the logo */
+.logo {
+    display: flex;
+    align-items: left;
+    gap: 10px;
+}
+
+.logo-text {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo-text h1 {
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 2px;
+}
+
+.logo-text h2 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.img-card {
+    display: flex;
+    align-items: center;
+    padding: 5px 0px;
+}
+
+.img-card img {
+    width: 80px;
+}
+
+/* Navbar */
+nav ul {
+    display: flex;
+    gap: 1.25rem;
+    list-style: none;
+}
+
+nav ul li {
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: inherit;
+}
+
+nav ul li a:hover {
+    transition: 0.2s;
+    color: rgb(245, 219, 219);
+}
+
+/* searchbar in navbar */
+nav ul input {
+    border: 2px;
+    border-color:#c300fe;
+    border-radius: 20px;
+    padding: 8px;
+    width: flex;
+}
+
+/* Footer */
+footer {
+    background-image: linear-gradient(
+        to right,
+        var(--pink-color) 0%,
+        var(--light-orange-color) 100%
+    );
+    padding: 40px;
+    color: white;
+    text-align: center;
+    position: fixed;    /* These are here to keep the footer at the bottom of the page at all times */
+    bottom: 0;
+    width: 100%;
+}
