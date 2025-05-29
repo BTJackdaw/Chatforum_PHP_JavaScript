@@ -38,8 +38,8 @@ if(isset($_POST['submit'])){    // Checks if we have a POST method called submit
     $hashedPassword = password_hash($combinedPassword, PASSWORD_DEFAULT);
 
     // Prepares a SQL-REQUEST, to register user that prevents SQL-INJECTOINS.
-    $stmt = $db->prepare("INSERT INTO user (username, email, password, salt, accessRole, profilepic)
-                        VALUES (:username, :email, :password, :accesRole, :profilepic)");
+    $stmt = $db->prepare("INSERT INTO user (username, email, password, salt, accessRole)
+                        VALUES (:username, :email, :password, :salt, :accesRole)");
     
     // Binds the values of the params to the user inputs in the register-form.
     $stmt->bind_param(':username',$username, SQLITE3_TEXT);
@@ -47,7 +47,6 @@ if(isset($_POST['submit'])){    // Checks if we have a POST method called submit
     $stmt->bind_param(':password',$hashedPassword, SQLITE3_TEXT);
     $stmt->bind_param(':salt',$salt, SQLITE3_TEXT);
     $stmt->bind_param(':accessRole','Normal', SQLITE3_TEXT);
-    $stmt->bind_param(':profilepic', 'ANGE PNG', SQLITE3_TEXT);
     
     // Executes the SQL-request that has been prepared.
     $result = $stmt->execute();

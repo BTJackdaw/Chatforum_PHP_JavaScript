@@ -14,7 +14,23 @@ include 'views/header.php';
 
 <div class="container">
     <div class="thread-listing">
-        <p>This! This is the waaay! This is the waaaay I waaanna live!</p>
+        <div class="recent-posts">
+            <div class="post-container">
+                <p class="post-caption"></p>
+                <p class="post-text"></p>
+                <button class="readBtn" type="submit" >Read more</button>
+            </div>
+            <div class="post-container">
+                <p class="post-caption"></p>
+                <p class="post-text"></p>
+                <button class="readBtn" type="submit" >Read more</button>
+            </div>
+            <div class="post-container">
+                <p class="post-caption"></p>
+                <p class="post-text"></p>
+                <button class="readBtn" type="submit" >Read more</button>
+            </div>
+        </div>
     </div>
 </div>
     
