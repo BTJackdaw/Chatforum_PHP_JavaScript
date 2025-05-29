@@ -13,7 +13,7 @@ include 'views/header.php';
 <body>
 
 <div class="container">
-    <div class="community">
+    <div class="thread-listing">
         <p>This! This is the waaay! This is the waaaay I waaanna live!</p>
     </div>
 </div>

@@ -21,7 +21,7 @@
     <nav>
       <ul>
         <li><a href="index.php">Home</a></li>
-        <li><a href="forums.php">Forums</a></li>
+        <li><a href="threads.php">Threads</a></li>
         <li><a href="aboutUs.php">About Us</a></li>
         <input type="text" placeholder="Search...">
         <li><a href="views/login.php">Register/Login</a></li>

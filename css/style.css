@@ -98,6 +98,18 @@ nav ul input {
     width: flex;
 }
 
+
+@media screen and (max-width: 600px){ /* Makes sure navbar will keep it's shape when the screen is smaller than 600px */
+    nav ul a, nav ul input{
+        float: none;
+        display: block;
+        text-align:left;
+        width: 100%;
+        margin: 0;
+        padding: 14px;
+    }
+}
+
 /* Footer */
 footer {
     background-image: linear-gradient(
