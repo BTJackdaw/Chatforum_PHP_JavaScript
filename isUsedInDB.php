@@ -1,0 +1,21 @@
+<?php
+
+function isUsernameUsed($username){
+    $db = new SQLITE3('db/database.db');
+    $stmt = $db->prepare("SELECT * FROM user WHERE username = :username");  // Prepares a request to fetch all rows in database where :username matches the column username.
+    $stmt->bindValue(':username', $username, SQLITE3_TEXT);
+    $result = $stmt->execute(); // Executes the database request we prepared.
+    $row = $result->fetchArray(SQLITE3_ASSOC);  // Reads through each row in the results from the database request. SQLITE3_ASSOC presents the data in a associative array, makes it easy to reach specific cells and it's names.
+    return $row ?: false; // If the row doesn't exist the function will return false.
+}
+
+function isEmailUsed($email){
+    $db = new SQLITE3('db/database.db');
+    $stmt = $db->prepare("SELECT * FROM user WHERE email = :email");
+    $stmt->bindValue(":email", $email, SQLITE3_TEXT);
+    $result = $stmt->execute();
+    $row = $result->fetchArray(SQLITE3_ASSOC);
+    return $row ?: false;
+}
+
+?>

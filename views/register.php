@@ -22,45 +22,45 @@ include 'views/header.php';
                 var repPassword = $("#register-repPassword").val();
                 var submit = $("#register-btn").val();
 
-                function validRegisterInput(username, email, password, repPassword){
-                        let validEmail = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
-                        let validPassword = /[(?=.*\d){7,}]/;
-                        let validUsername = /^(?=.*[A-Z]){6,20}/;
+            function validRegInput(username, email, password, repPassword){
+                let validEmail = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
+                let validPassword = /^(?=.*\d).{7,}$/;
+                let validUsername = /^(?=.*[A-Z]).{6,20}$/;
 
-                        if(!validUsername.test(username)){
-                            <span class='form-message'>Username needs to contain at least 6 characters and at most 20 characters! </span>
-                        }
-    
-                        if(password !== repPassword){
-                            <span class='form-message'>The password must match the repeated password!</span>
-                        }
-
-                        if(!validEmail.test(email)){
-                            <span class='form-message'>Fill in all fields!</span>
-                        }
-
-                        if(!validPassword.test(password)){
-                            <span class='form-message'>Password must be 7 characters or longer, and contain one number! </span>
-                        }
-                        
-                        if(validUsername == true && password === repPassword && validEmail == true && validPassword == true){
-                            $(".form-message").load("register-validateProcess.php", {
-                            username: username,
-                            email: email,
-                            password: password,
-                            repPassword: repPassword,
-                            submit: submit
-                            });
-                        }
+                if(!validUsername.test(username)){
+                    <span class='form-message'>Username needs to contain at least 6 characters and at most 20 characters! </span>
                 }
-            });
+    
+                if(password !== repPassword){
+                    <span class='form-message'>The password must match the repeated password!</span>
+                }
+
+                if(!validEmail.test(email)){
+                    <span class='form-message'>Fill in all fields!</span>
+                }
+
+                if(!validPassword.test(password)){
+                    <span class='form-message'>Password must be 7 characters or longer, and contain one number! </span>
+                }
+                        
+                if(validUsername == true && password === repPassword && validEmail == true && validPassword == true){
+                    $(".form-message").load("register_process.php", {
+                        username: username,
+                        email: email,
+                        password: password,
+                        repPassword: repPassword,
+                        submit: submit
+                    });
+                }
+            }
+        });
         });
     </script>
 
 </head>
 <body>
      <div class="form-box" id="register-form">
-            <form action="register-validateProcess.php" method="POST">
+            <form action="register-process.php" method="POST">
                 <h2>Register</h2>
                 <label for="username">Username:</label>
                 <input id="register-username" type="text" name="username" placeholder="Username123" required>
@@ -84,4 +84,5 @@ include 'views/header.php';
 
 <?php
 include 'views/footer.php';
+
 ?>

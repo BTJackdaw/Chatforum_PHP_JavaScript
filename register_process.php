@@ -23,7 +23,46 @@ if(isset($_POST['submit'])){    // Checks if we have a POST method called submit
         $errorRepeat = true;
     }
     
-    // Registrera användare här.
+    if(isUsernameUsed($username) != false){
+        echo "<span class='form-error'>The username is already in use!</span>";
+    }
+    elseif(isEmailUsed($email) != false){
+        echo "<span class='form-error'>The email is already in use!</span>";
+    }
+
+    // Salt and Hash the given password
+    $salt = bin2hex(random_bytes(16)); // Creates salt
+    $combinedPassword = $password . $salt;             // Combine salt and password
+
+    // Creates a variable for password to store in database, and hashes the $combinedPassword
+    $hashedPassword = password_hash($combinedPassword, PASSWORD_DEFAULT);
+
+    // Prepares a SQL-REQUEST, to register user that prevents SQL-INJECTOINS.
+    $stmt = $db->prepare("INSERT INTO user (username, email, password, salt, accessRole, profilepic)
+                        VALUES (:username, :email, :password, :accesRole, :profilepic)");
+    
+    // Binds the values of the params to the user inputs in the register-form.
+    $stmt->bind_param(':username',$username, SQLITE3_TEXT);
+    $stmt->bind_param(':email',$email, SQLITE3_TEXT);
+    $stmt->bind_param(':password',$hashedPassword, SQLITE3_TEXT);
+    $stmt->bind_param(':salt',$salt, SQLITE3_TEXT);
+    $stmt->bind_param(':accessRole','Normal', SQLITE3_TEXT);
+    $stmt->bind_param(':profilepic', 'ANGE PNG', SQLITE3_TEXT);
+    
+    // Executes the SQL-request that has been prepared.
+    $result = $stmt->execute();
+
+    // Depending on the result of the execution... 
+    // if it succeeds send an success message about registration, and send user to login.php
+    // else the execution failed, and user'll have to try again.
+    if($result){
+    header('Location: views/login.php');
+    echo "Registration success! Go ahead and login!";
+    }
+    else{
+        echo "Failed to register user... try again";
+    }
+
 }
 else{
     echo "There was an error!";
@@ -51,27 +90,3 @@ else{
         $("#register-username, #register-email, #register-password, #register-repPassword").val("");
     }
 </script>
-
-<?php 
-
-if($_SERVER["REQUEST_METHOD"] == "POST"){
-    $username = htmlspecialchars($_POST["username"]); // htmlspecialchars() makes sure users can't submit code in the inputfield.
-    $email = htmlspecialchars($_POST["email"]);
-    $password = htmlspecialchars($_POST["password"]);
-
-    $hashed_psw = password_hash($password, PASSWORD_BCRYPT);
-
-    $stmt = $db->prepare("INSERT INTO user (username, email, passwords, roleID, profilePicture) VALUES (:username, :email, :password, :roleID, :profilePicture");
-    $stmt->bindValue(':username', $username, SQLITE3_TEXT);
-    $stmt->bindValue(':email', $email, SQLITE3_TEXT);
-    $stmt->bindValue(':password', $hashed_psw, SQLITE3_TEXT);
-    $stmt->bindValue(':profilePicture', 'default.png', SQLITE3_TEXT);
-    $stmt->bindValue(':roleID', $roleID, SQLITE3_INTEGER);
-
-    $result = $stmt->execute();
-}
-else {
-    header("Location: index.php");
-}
-
-?>
