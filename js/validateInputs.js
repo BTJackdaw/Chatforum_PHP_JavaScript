@@ -5,19 +5,19 @@ function validateLoginInputs(){
    let validPassword = /^(?=.*\d).{7,}$/;
    let validUsername = /^(?=.*[A-Z]).{6,20}$/;
 
-   var hasValidationError = false;
+   var validationError = false;
    
    if(!validUsername.test(username)){
       document.getElementById("form-message").innerHTML ="Username needs to contain at least 6 characters and at most 20 characters!";
-      hasValidationError = true;
+      validationError = true;
    }
 
    if(!validPassword.test(password)){
       document.querySelector('.form-message').innerHTML ="Password must be 7 characters or longer, and contain one number!";
-      hasValidationError = true;
+      validationError = true;
    }
    
-   return !hasValidationError;
+   return validationError;
 }
 
 function validateRegInputs(){
