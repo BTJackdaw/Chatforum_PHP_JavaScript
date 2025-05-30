@@ -17,7 +17,7 @@ function validateLoginInputs(){
       validationError = true;
    }
    
-   return validationError;
+   return !validationError;
 }
 
 function validateRegInputs(){

@@ -1,5 +1,4 @@
 <?php
-$db = new SQLite3(__DIR__ . '/../db/database.db');
 
 if(isset($_POST['submit'])){    // Checks if we have a POST method called submit (and if we clicked it).
     $username = $_POST['username'];  // The variabels here are from the JavaScript tags, aka. the variables that copies the values of the inputs in register-form.
@@ -17,23 +16,26 @@ if(isset($_POST['submit'])){    // Checks if we have a POST method called submit
         echo "<span class='form-error'> Fill in all fields!</span>";
         $errorEmpty = true;
     }
-    elseif(!filter_var($email, FILTER_VALIDATE_EMAIL)){ // FILTER_VALIDATE_EMAIL is an inbuilt function that checks if an email has the right format. aka has some characters and a @.
+    
+    if(!filter_var($email, FILTER_VALIDATE_EMAIL)){ // FILTER_VALIDATE_EMAIL is an inbuilt function that checks if an email has the right format. aka has some characters and a @.
         echo "<span class='form-error'>Write an valid e-mail adress!</span>";
         $errorEmail = true;
     }
-    elseif($password !== $repPassword){     // If the password and repPassword does not equal the same value...
+    
+    if($password !== $repPassword){     // If the password and repPassword does not equal the same value...
         echo "<span class='form-error'>Repeat the same password!</span>";
         $errorRepeat = true;
     }
     
-    if(isUsernameUsed($username) != false){
+    if(isUsernameUsed($username)){
         echo "<span class='form-error'>The username is already in use!</span>";
         $errorUsernameUsed = true;
     }
-    elseif(isEmailUsed($email) != false){
-        echo "<span class='form-error'>The email is already in use!</span>";
-        $errorEmailUsed = true;
-    }
+
+    // if(isEmailUsed($email)){
+    //     echo "<span class='form-error'>The email is already in use!</span>";
+    //     $errorEmailUsed = true;
+    // }
 
     if((!$errorEmpty && !$errorEmail && !$errorRepeat && !$errorUsernameUsed && !$errorEmailUsed)){
 
@@ -42,11 +44,12 @@ if(isset($_POST['submit'])){    // Checks if we have a POST method called submit
         $combinedPassword = $password . $salt;             // Combine salt and password
 
         // Creates a variable for password to store in database, and hashes the $combinedPassword
-        $hashedPassword = password_hash($combinedPassword, PASSWORD_DEFAULT);
+        $hashedPassword = password_hash($combinedPassword, PASSWORD_BCRYPT);
+
+        $db = new SQLite3('db/database.db');
 
         // Prepares a SQL-REQUEST, to register user that prevents SQL-INJECTOINS.
-        $stmt = $db->prepare("INSERT INTO user (username, email, password, salt, accessRole)
-                            VALUES (:username, :email, :password, :salt, :accessRole)");
+        $stmt = $db->prepare("INSERT INTO user (username, email, password, salt, accessRole) VALUES (:username, :email, :password, :salt, :accessRole)");
         
         // Binds the values of the params to the user inputs in the register-form.
         $stmt->bindValue(':username',$username, SQLITE3_TEXT);
@@ -57,6 +60,7 @@ if(isset($_POST['submit'])){    // Checks if we have a POST method called submit
         
         // Executes the SQL-request that has been prepared.
         $result = $stmt->execute();
+        $db->close();
 
         // Depending on the result of the execution... 
         // if it succeeds send an success message about registration, and send user to login.php
@@ -66,18 +70,50 @@ if(isset($_POST['submit'])){    // Checks if we have a POST method called submit
             exit();
         }
         else{
-            echo "Failed to register user... try again";
+            echo "Registration failed: " . $db->lastErrorMsg();
+            exit();
         }
         }
-        else{
-            echo "<span class='form-error'>There was an error UTAN VAR_DUMP!</span>";
-        }
+    else{
+        echo "<span class='form-error'>There was an error UTAN VAR_DUMP!</span>";
+    }
 
 }
 else{
     echo "There was an error!";
     var_dump($_POST);
 }
+
+// if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+//     exit();
+// }
+
+// $username = $_POST["username"];
+// $email = $_POST["email"];
+// $password = $_POST["password"];
+
+// $salt = bin2hex(random_bytes(16));
+// $hash = password_hash($password . $salt, PASSWORD_BCRYPT);
+
+// $db = new SQLite3('db/database.db');
+
+// $stmt = $db->prepare("INSERT INTO user (username, email, password, salt, accessRole) VALUES (:username, :email, :password, :salt, :accessRole)");
+
+// $stmt->bindValue(':username', $username, SQLITE3_TEXT);
+// $stmt->bindValue(':email', $email, SQLITE3_TEXT);
+// $stmt->bindValue(':password', $hash, SQLITE3_TEXT);
+// $stmt->bindValue(':salt', $salt, SQLITE3_TEXT);
+// $stmt->bindValue(':accessRole', 'Normal', SQLITE3_TEXT);
+
+// $result = $stmt->execute();
+
+// if ($result) {
+//     echo "User inserted successfully.<br>";
+
+// } 
+// else {
+//     echo "Insert failed: " . $db->lastErrorMsg() . "<br>";
+// }
 
 ?>
 
