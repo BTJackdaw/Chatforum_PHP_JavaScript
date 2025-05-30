@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="../css/login-register-style.css">
 
 
-        <script>
+    <script>
         $(document).ready(function(){
             /* Disables submit function */
             $("#register-form").submit(function(event){
@@ -18,38 +18,18 @@
                 var repPassword = $("#register-repPassword").val();
                 var submit = $("#register-btn").val();
 
-            function validRegInput(username, email, password, repPassword){
-                let validEmail = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
-                let validPassword = /^(?=.*\d).{7,}$/;
-                let validUsername = /^(?=.*[A-Z]).{6,20}$/;
-
-                if(!validUsername.test(username)){
-                    <span class='form-message'>Username needs to contain at least 6 characters and at most 20 characters! </span>
-                }
-    
-                if(password !== repPassword){
-                    <span class='form-message'>The password must match the repeated password!</span>
-                }
-
-                if(!validEmail.test(email)){
-                    <span class='form-message'>Fill in all fields!</span>
-                }
-
-                if(!validPassword.test(password)){
-                    <span class='form-message'>Password must be 7 characters or longer, and contain one number! </span>
-                }
-                        
-                if(validUsername == true && password === repPassword && validEmail == true && validPassword == true){
+                var hasValidationError = validRegInput(username, email, password, repPassword);
+                
+                if(!hasValidatoinError){
                     $(".form-message").load("register_process.php", {
-                        username: username,
-                        email: email,
-                        password: password,
-                        repPassword: repPassword,
-                        submit: submit
+                    username: username,
+                    email: email,
+                    password: password,
+                    repPassword: repPassword,
+                    submit: submit
                     });
                 }
-            }
-        });
+            });
         });
     </script>
 
@@ -68,7 +48,7 @@
                 <label for="repPassword">Repeat Password: </label>
                 <input id="register-repPassword" type="password" name="repPassword" placeholder="*******" required>
                 <br> <br> <br> 
-                <button id="register-btn" type="submit" name="registerBtn">Register</button>
+                <button id="register-btn" type="submit" name="register-btn">Register</button>
                 <p class="form-message"></p>
                 <p> Already have an account? <a href="login.php">Login here!</a></p>
             </form>

@@ -1,4 +1,5 @@
 <?php
+$db = new SQLite3('db/databse.db');
 
 if(isset($_POST['submit'])){    // Checks if we have a POST method called submit (and if we clicked it).
     $username = $_POST['username'];  // The variabels here are from the JavaScript tags, aka. the variables that copies the values of the inputs in register-form.
@@ -42,11 +43,11 @@ if(isset($_POST['submit'])){    // Checks if we have a POST method called submit
                         VALUES (:username, :email, :password, :salt, :accesRole)");
     
     // Binds the values of the params to the user inputs in the register-form.
-    $stmt->bind_param(':username',$username, SQLITE3_TEXT);
-    $stmt->bind_param(':email',$email, SQLITE3_TEXT);
-    $stmt->bind_param(':password',$hashedPassword, SQLITE3_TEXT);
-    $stmt->bind_param(':salt',$salt, SQLITE3_TEXT);
-    $stmt->bind_param(':accessRole','Normal', SQLITE3_TEXT);
+    $stmt->bindValue(':username',$username, SQLITE3_TEXT);
+    $stmt->bindValue(':email',$email, SQLITE3_TEXT);
+    $stmt->bindValue(':password',$hashedPassword, SQLITE3_TEXT);
+    $stmt->bindValue(':salt',$salt, SQLITE3_TEXT);
+    $stmt->bindValue(':accessRole','Normal', SQLITE3_TEXT);
     
     // Executes the SQL-request that has been prepared.
     $result = $stmt->execute();

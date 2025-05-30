@@ -18,7 +18,7 @@
                 if(validLoginInput(username, password) == true){
                     console.log(" Gå till login_process.php tack!");
                 $(".form-message").load("../login_process.php", { /* Loads the given page, and passes the selected data inside the brackets to that same page. */
-                    username: username,                                    /* The first email is the POST-mehtod, and the second email is the variable, the same structure goes for the next variables. */
+                    username: username,                          /* The first username is the POST-mehtod, and the second username is the actual variable (with a value), the same structure goes for the rest of the variables. */
                     password: password,
                     submit: submit
                     });
@@ -26,29 +26,8 @@
             });
         });
 
-        function validLoginInput(username, password){
-                    let validPassword = /[(?=.*\d){7,}]/;
-                    let validUsername = /^(?=.*[A-Z]){6,20}/;
+        validLoginInput(username, password);
 
-                    console.log("Line 37 passed");
-                    var hasValidationErrors = false;
-                    
-                    if(!validUsername.test(username)){
-                        document.getElementById("form-message").innerHTML =
-                        "Username needs to contain at least 6 characters and at most 20 characters!";
-                        console.log("User name not ok")
-                        hasValidationErrors = true;
-                    }
-
-                    if(!validPassword.test(password)){
-                        console.log("PSW name not ok")
-                        document.getElementById("")
-                        hasValidationErrors = true;
-                        //<span class='form-message'>Password must be 7 characters or longer, and contain one number! </span>
-                    }
-                    
-                    return !hasValidationErrors;
-                }
     </script>
 
     <div class="container">

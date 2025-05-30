@@ -32,9 +32,9 @@ if(!isset($_SESSION['userID'])){
     
     
     $stmt = $db->prepare("UPDATE user SET password = newpassword WHERE userID = :id");
-    $stmt->bind_param(':password',$hashedPassword, SQLITE3_TEXT);
-    $stmt->bind_param(':salt',$salt, SQLITE3_TEXT);
-    $stmt->bind_param(':accessRole','Normal', SQLITE3_TEXT);
+    $stmt->bindValue(':password',$hashedPassword, SQLITE3_TEXT);
+    $stmt->bindValue(':salt',$salt, SQLITE3_TEXT);
+    $stmt->bindValue(':accessRole','Normal', SQLITE3_TEXT);
     
     // Binds the values of the params to the user inputs in the register-form.
 
@@ -61,7 +61,7 @@ if(!isset($_SESSION['userID'])){
 <?php
 if(isset($_POST['delete_user'])){
     $stmt = $db->prepare('DELETE FROM user WHERE userID = :id');
-    $stmt->bind_param(':id', $userID, SQLITE3_INTEGER);
+    $stmt->bindValue(':id', $userID, SQLITE3_INTEGER);
     $stmt->execute();
 
     session_destroy();
