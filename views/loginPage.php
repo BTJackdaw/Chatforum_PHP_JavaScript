@@ -1,15 +1,10 @@
-<?php
-    include("views/header.php");
-?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Clarinect - Login </title>
+    <title>Clarinect - Login</title>
     <link rel="stylesheet" href="../css/login-register-style.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script> <!-- jQuery library -->
 
     <script>
         $(document).ready(function(){                   /* When the page is loaded and ready do everything mentioned inside the functions brackets */
@@ -56,8 +51,6 @@
                 }
     </script>
 
-</head>
-<body>
     <div class="container">
         <div class="form-box" id="login-form">
             <form onsubmit="" method="POST">
@@ -74,9 +67,3 @@
             </form>
         </div>
     </div>
-</body>
-</html>
-
-<?php
-include 'views/footer.php';
-?>

@@ -1,7 +1,3 @@
-<?php
-include 'views/header.php';
-?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,7 +5,7 @@ include 'views/header.php';
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title> Clarinect - Register</title>
     <link rel="stylesheet" href="../css/login-register-style.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+
 
         <script>
         $(document).ready(function(){
@@ -57,8 +53,6 @@ include 'views/header.php';
         });
     </script>
 
-</head>
-<body>
      <div class="form-box" id="register-form">
             <form action="register-process.php" method="POST">
                 <h2>Register</h2>
@@ -79,10 +73,3 @@ include 'views/header.php';
                 <p> Already have an account? <a href="login.php">Login here!</a></p>
             </form>
         </div>
-</body>
-</html>
-
-<?php
-include 'views/footer.php';
-
-?>

@@ -1,17 +1,4 @@
-<?php
-include('header.php');
-?>
-
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="">
-</head>
-<body>
-
-    <div class="container">
+ <div class="container">
         <div class="form-post">
             <form onsubmit="" method="">
                 <h2>Write whatevs</h2>
@@ -26,9 +13,3 @@ include('header.php');
             </form>
         </div>
     </div>
-</body>
-</html>
-
-<?php
-include('footer.php');
-?>

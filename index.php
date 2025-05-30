@@ -1,5 +1,5 @@
 <?php
     $title = 'Homepage';
-    $childView = 'views/homepage.php';
+    $view = 'views/_indexPage.php';
     include('layout.php');
 ?>
