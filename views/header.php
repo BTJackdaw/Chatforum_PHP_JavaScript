@@ -14,8 +14,7 @@
       <li><a href="index.php">Home</a></li>
       <li><a href="posts.php">Posts</a></li>
       <li><a href="about.php">About Us</a></li>
-      <input type="text" placeholder="Search...">
-      <li><a href="login.php">Register/Login</a></li>
+      <li><a href="login.php">Login/Username</a></li>
     </ul>
   </nav>
 </header>

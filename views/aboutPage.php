@@ -1,23 +1,25 @@
-<section class="aboutUs">
+<section class="aboutUs-container">
+<div class="info-container">
     <h1>About us</h1>
     <div class="creator-info">
         <h2>Who are the creators?</h2>
         <p class="text-box">
-            Nej men ser man på...
+            Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, 
+            when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, 
+            remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, 
+            and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
         </p>
     </div>
 
     <div class="website-purpose">
         <h2>What is the purpose of Clarinect?</h2>
         <p class="text-box">
-            Tjo bre...
+            Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, 
+            when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, 
+            remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, 
+            and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.
         </p>
     </div>
 
-    <p class="end-message-first">
-        Thank you for using Clarinect! And I hope you'll find as much happines on this webiste as I do!
-    </p>
-    <p class="end-message-last">
-        // Klara the creator 
-    </p>
+</div>
 </section>

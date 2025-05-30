@@ -6,43 +6,22 @@
     <title>Clarinect - Login</title>
     <link rel="stylesheet" href="../css/login-register-style.css">
 
-    <script>
-        $(document).ready(function(){                   /* When the page is loaded and ready do everything mentioned inside the functions brackets */
-            $("#login-form").submit(function(event){    /* Disables the login-forms submit btn default action which is the form action. */
-                console.log("Line 17 passed");
-                event.preventDefault();
-                var username = $("#login-username").val(); /* Asigns the values of the inputs in the form, to a new var */
-                var password = $("#login-password").val();
-                var submit = $("#login-btn").val();
 
-                if(validLoginInput(username, password) == true){
-                    console.log(" Gå till login_process.php tack!");
-                $(".form-message").load("../login_process.php", { /* Loads the given page, and passes the selected data inside the brackets to that same page. */
-                    username: username,                          /* The first username is the POST-mehtod, and the second username is the actual variable (with a value), the same structure goes for the rest of the variables. */
-                    password: password,
-                    submit: submit
-                    });
-                }
-            });
-        });
-
-        validLoginInput(username, password);
-
-    </script>
-
+<section class="form-container">
     <div class="container">
-        <div class="form-box" id="login-form">
-            <form onsubmit="" method="POST">
+        <div class="form-box">
+            <form name="login-form" action="login_process.php" onsubmit="validateLoginInputs()" method="POST">
                 <h2>Login</h2>
                 <label for="username">Username</label>
-                <input id="login-username" type="text" name="username" placeholder="username123" required>
+                <input id="login-username" type="text" name="username" placeholder="Username123" required>
                 <br>
                 <label for="password">Password</label>
                 <input id="login-password" type="password" name="password" placeholder="*******" required>
                 <br><br>
-                <button id="login-btn" type="submit" name="submit" onclick="">Login</button>
+                <button class="logReg-btn" type="submit" value="Submit">Login</button>
                 <p id="form-message"></p>
                 <p> Don't have an account? <a href="register.php">Register here!</a></p>
             </form>
         </div>
     </div>
+</section>

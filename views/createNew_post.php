@@ -1,3 +1,7 @@
+ <script>
+    /* Likt register & login */
+ </script>
+ 
  <div class="container">
         <div class="form-post">
             <form onsubmit="" method="">

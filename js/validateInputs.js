@@ -1,18 +1,18 @@
-function validLoginInput(username, password){
+function validateLoginInputs(){
+   let username = document.forms["login-form"]["username"].value;
+   let password = document.forms["login-form"]["password"].value;
+
    let validPassword = /^(?=.*\d).{7,}$/;
    let validUsername = /^(?=.*[A-Z]).{6,20}$/;
 
-   console.log("Line 37 passed");
    var hasValidationError = false;
    
    if(!validUsername.test(username)){
       document.getElementById("form-message").innerHTML ="Username needs to contain at least 6 characters and at most 20 characters!";
-      console.log("User name not ok")
       hasValidationError = true;
    }
 
    if(!validPassword.test(password)){
-      console.log("PSW name not ok")
       document.querySelector('.form-message').innerHTML ="Password must be 7 characters or longer, and contain one number!";
       hasValidationError = true;
    }
@@ -20,7 +20,12 @@ function validLoginInput(username, password){
    return !hasValidationError;
 }
 
-function validRegInput(username, email, password, repPassword, submit){
+function validateRegInputs(){
+   let username = document.forms["register-form"]["username"].value;
+   let email = document.forms["register-form"]["email"].value;
+   let password = document.forms["register-form"]["password"].value;
+   let repPassword = document.forms["register-form"]["repPassword"].value;
+
    let validEmail = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
    let validPassword = /^(?=.*\d).{7,}$/;
    let validUsername = /^(?=.*[A-Z]).{6,20}$/;

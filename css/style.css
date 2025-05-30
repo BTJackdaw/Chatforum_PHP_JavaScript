@@ -1,18 +1,26 @@
 /* This file is used to style the website */
 
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 /* Custom property aka. shortcuts to a specific color */
 :root {
-    --pink-color: #c300fe;
+    --pink-color: #fe00a5c0;
     --orange-color: #dd8117;
-    --light-orange-color: #f3a54b;
-    --dark-orange-color: #da7604;
-    --body-color: #f5b5f0;
+    --light-orange-color: #f1af64;
+    --dark-orange-color: #e88718;
+    --body-color: #f5bacc;
+    --light-pink: #f6b4d8;
+    --shadow-color: #70054b91;
 }
 
 /* The whole website */
 html, body{
     height: 100%;
     margin: 0;
+    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
 }
 
 /* Only the elements in body */
@@ -27,7 +35,7 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 50px;
+    padding: 70px;
     background-image: linear-gradient(
         to right,
         var(--pink-color) 5%,
@@ -92,16 +100,6 @@ nav ul li a:hover {
     color: rgb(245, 219, 219);
 }
 
-/* searchbar in navbar */
-nav ul input {
-    border: 2px;
-    border-color:#c300fe;
-    border-radius: 20px;
-    padding: 8px;
-    width: flex;
-}
-
-
 @media screen and (max-width: 600px){ /* Makes sure navbar will keep it's shape when the screen is smaller than 600px */
     nav ul a, nav ul input{
         float: none;
@@ -114,46 +112,172 @@ nav ul input {
 }
 
 /* Footer */
+
 footer {
+    left: 0;
+    bottom: 0;
+    width: 100%;
     background-image: linear-gradient(
         to right,
         var(--pink-color) 0%,
         var(--light-orange-color) 100%
     );
-    padding: 40px;
+    padding: 60px;
     color: white;
     text-align: center;
-    position: fixed;    /* These are here to keep the footer at the bottom of the page at all times */
-    bottom: 0;
-    width: 100%;
 }
 
-/*POSTS*/
+/* POSTS */
+
+
+
+/* POSTS */
 
 /*ABOUT US*/
+.aboutUs-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Courier New', Courier, monospace;
+}
 
-.aboutUs{
-    background-color: var(--body-color);
+.info-container{
     text-align: center;
-    width: 100%;
+    width: 70%;
+    padding: 2px;
+    color: white;
 }
 
-.aboutUs h1{
-    background: linear-gradient(
-    top to bottom,    
-    rgb#f1a1eb 0%,
-    rgb#ee53e1 100%
-    );
+.info-container h1{
+   background-image: linear-gradient(
+    to right,
+    #fe00a590 0%,
+    #fb33189e 50%,
+    #fe00a590 100%
+   );
     font-size: 2.5rem;
-    padding: 20px;
+    padding: 40px;
+    margin-top: 80px;
+    margin-bottom: 40px;
+    border-radius: 30px;
+    box-shadow: 0 0 15px var(--shadow-color);
 }
 
-.aboutUs h2{
+.info-container h2{
     font-size: 2rem;
+    background: #f8931f;
+    padding: 20px;
+    margin-top: 20px;
+    margin-bottom: 40px;
+    border-radius: 10px;
 }
 
 .text-box {
     font-size: 1.5rem;
-    margin-bottom: 15px;
-    color: black;
+    font-weight: bold;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    padding: 100px;
+    background-color: white;
+    border-radius: 10px;
+    color: #333;
+
+}
+
+/* Login / Register */
+
+.form-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 70vh;
+    color: #333;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.container {
+    margin: 0 15px;
+}
+
+.form-box {
+    width: 100%;
+    max-width: 450px;
+    padding: 30px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px var(--shadow-color);
+}
+
+.form-container h2 {
+    font-size: 38px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.form-box input, select {
+    width: 100%;
+    padding: 12px;
+    font-size: 18px;
+    background: #f3bc0727;
+    border-radius: 6px;
+    border: none;
+    margin-bottom: 20px;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.form-container label {
+    font-size: 18px;
+}
+
+.form-container select {
+    text-align: center;
+}
+
+.logReg-btn {
+    width: 100%;
+    padding: 15px;
+    background: #f8931f;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: #fff;
+    font-weight: 500;
+    margin-bottom: 20px;
+    transition: 0,5 s;
+}
+
+.logReg-btn:hover{
+    background: var(--orange-color);
+}
+
+.container p {
+    font-size: 16px;
+    text-align: center;
+    margin-bottom: 10px;
+    font-weight: 500;
+}
+
+.form-container p a {
+    color: var(--pink-color);
+    text-decoration: dotted;
+}
+
+.form-container p a:hover{
+    text-decoration: underline;
+}
+
+/* Error messages */
+.form-error{
+    color: red;
+    font-weight: bold;
+}
+
+.form-success{
+    color: green;
+    font-weight: bold;
+}
+
+.input-error{
+    border: 4px solid red;
 }
