@@ -1,5 +1,5 @@
 <?php
-$db = new SQLite3('db/databse.db');
+$db = new SQLite3('db/database.db');
 
 if(isset($_POST['submit'])){    // Checks if we have a POST method called submit (and if we clicked it).
     $username = $_POST['username'];  // The variabels here are from the JavaScript tags, aka. the variables that copies the values of the inputs in register-form.
@@ -55,9 +55,9 @@ if(isset($_POST['submit'])){    // Checks if we have a POST method called submit
     // Depending on the result of the execution... 
     // if it succeeds send an success message about registration, and send user to login.php
     // else the execution failed, and user'll have to try again.
-    if($result){
-    header('Location: views/login.php');
-    echo "Registration success! Go ahead and login!";
+    if($result){  
+        header('location: login.php');
+        exit();
     }
     else{
         echo "Failed to register user... try again";
@@ -66,6 +66,7 @@ if(isset($_POST['submit'])){    // Checks if we have a POST method called submit
 }
 else{
     echo "There was an error!";
+    var_dump($_POST);
 }
 
 ?>

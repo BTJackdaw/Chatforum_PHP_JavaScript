@@ -18,15 +18,23 @@
                 var repPassword = $("#register-repPassword").val();
                 var submit = $("#register-btn").val();
 
-                var hasValidationError = validRegInput(username, email, password, repPassword);
+                var isValid = validRegInput(username, email, password, repPassword);
                 
-                if(!hasValidatoinError){
-                    $(".form-message").load("register_process.php", {
-                    username: username,
-                    email: email,
-                    password: password,
-                    repPassword: repPassword,
-                    submit: submit
+                if(isValid){
+                     $.ajax({
+                        type: "POST",
+                        url: "register_process.php",
+                        data: {
+                            username: username,
+                            email: email,
+                            password: password,
+                            repPassword: repPassword,
+                            submit: submit
+                        },
+                        success: function(res){
+                            // Do what I want here!
+                            console.log(res)
+                        }
                     });
                 }
             });
@@ -34,7 +42,7 @@
     </script>
 
      <div class="form-box" id="register-form">
-            <form action="register-process.php" method="POST">
+            <form method="POST">
                 <h2>Register</h2>
                 <label for="username">Username:</label>
                 <input id="register-username" type="text" name="username" placeholder="Username123" required>

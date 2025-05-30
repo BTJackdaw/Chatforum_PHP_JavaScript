@@ -1,6 +1,6 @@
 function validLoginInput(username, password){
-   let validPassword = /[(?=.*\d){7,}]/;
-   let validUsername = /^(?=.*[A-Z]){6,20}/;
+   let validPassword = /^(?=.*\d).{7,}$/;
+   let validUsername = /^(?=.*[A-Z]).{6,20}$/;
 
    console.log("Line 37 passed");
    var hasValidationError = false;
@@ -29,27 +29,27 @@ function validRegInput(username, email, password, repPassword, submit){
 
    if(!validUsername.test(username)){
       document.querySelector('.form-message').innerHTML ="Username needs to contain at least 6 characters and at most 20 characters!";
-      valError = true;
+      valError = false;
       return valError;
    }
 
    if(password !== repPassword){
       document.querySelector('.form-message').innerHTML ="The password must match the repeated password!";
-      valError = true;
+      valError = false;
       return valError;
    }
 
    if(!validEmail.test(email)){
       document.querySelector('.form-message').innerHTML ="Fill in all fields!";
-      valError = true;
+      valError = false;
       return valError;
    }
 
    if(!validPassword.test(password)){
       document.querySelector('.form-message').innerHTML ="Password must be 7 characters or longer, and contain one number!";
-      valError = true;
+      valError = false;
       return valError;
    }
 
-   return valError;
+   return !valError;
 }
