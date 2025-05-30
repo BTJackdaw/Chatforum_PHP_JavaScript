@@ -20,11 +20,11 @@
 
     <nav>
       <ul>
-        <li><a href="./index.php">Home</a></li>
-        <li><a href="./views/all_Posts.php">Posts</a></li>
-        <li><a href="./views/aboutUs.php">About Us</a></li>
+        <li><a href="homepage.php">Home</a></li>
+        <li><a href="all_Posts.php">Posts</a></li>
+        <li><a href="aboutUs.php">About Us</a></li>
         <input type="text" placeholder="Search...">
-        <li><a href="./views/login.php">Register/Login</a></li>
+        <li><a href="login.php">Register/Login</a></li>
       </ul>
     </nav>
   </header>

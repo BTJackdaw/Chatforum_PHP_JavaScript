@@ -12,7 +12,7 @@ if(isset($_POST['submit'])){ // Checks if we have a POST method called submit (a
         return;
     }
 
-    $userExists = isUsernameUsed($username);
+    $userExists = getUser($username);
 
     if(!$userExists){
         echo "<span class='form-error'>User doesn't exist!>";
