@@ -22,7 +22,7 @@ html,
 body {
     height: 100%;
     margin: 0;
-    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-family: 'Times New Roman', Times, serif;
 }
 
 /* Only the elements in body */
@@ -37,11 +37,11 @@ header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 70px;
+    padding: 60px;
     background-image: linear-gradient(to right,
             var(--pink-color) 5%,
             var(--light-orange-color) 100%);
-    font-size: 1.5rem;
+    font-size: 2.5rem;
     color: white;
 }
 
@@ -58,14 +58,14 @@ header {
 }
 
 .logo-text h1 {
-    font-size: 2rem;
+    font-size: 3rem;
     font-weight: bold;
-    margin-bottom: 2px;
 }
 
 .logo-text h2 {
-    margin: 0;
-    font-size: 1rem;
+    margin-top: 0;
+    font-size: 1.7rem;
+    line-height: 1;
 }
 
 .img-card {
@@ -75,7 +75,8 @@ header {
 }
 
 .img-card img {
-    width: 80px;
+    height: 7rem;
+    width: auto;
 }
 
 /* Navbar */
@@ -178,37 +179,48 @@ footer {
     justify-content: center;
     align-items: center;
     font-family: 'Courier New', Courier, monospace;
+    text-align: center;
 }
 
 .form-post {
-    padding: 40px;
-    width: 70%;
+    padding: 20px;
+    width: 100%;
+    max-width: 1000px;
     background-color: var(--light-orange-color);
     font-family: 'Courier New', Courier, monospace;
     color: #333;
+    border-radius: 20px;
+    box-sizing: border-box;
+    box-shadow: 0 0 15px var(--shadow-color);
 }
 
 .form-post h2 {
-    font-size: 2rem;
+    font-size: 2.25rem;
 }
 
 .form-post label {
-    font-size: 18px;
+    display: block;
+    font-size: 22px;
+    font-weight: bold;
 
 }
 
-.post-form input {
-    padding: 20px;
-    width: 80%;
+#post-caption,
+#post-text {
+    box-sizing: border-box;
     border-radius: 10px;
-    margin-bottom: 35px;
-}
-
-.post-form textarea {
+    width: 80%;
     padding: 30px;
-    width: 80%;
+    font-size: 18px;
+}
+
+#post-caption {
+    margin-bottom: 35px;
+    font-weight: bold;
+}
+
+#post-text {
     height: 250px;
-    border-radius: 10px;
 }
 
 .uploadPic-btn {
@@ -273,8 +285,8 @@ footer {
 }
 
 .text-box {
+    font-family: 'Times New Roman', Times, serif;
     font-size: 1.5rem;
-    font-weight: bold;
     margin-top: 40px;
     margin-bottom: 40px;
     padding: 100px;
