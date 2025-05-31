@@ -31,4 +31,13 @@ function isUsernameUsed($username){
     return $row ? true: false; // If the row doesn't exist the function will return false.
 }
 
+function getPostID(){
+    $db = new SQLITE3('db/database.db');
+    $stmt = $db->prepare("SELECT postID FROM post WHERE postID = :postID");
+    $stmt->bindValue(":postID", $postID, SQLITE3_INTEGER);
+    $result = $stmt->execute();
+    $row = $result->fetchArray(SQLITE3_ASSOC);
+    $db->close();
+    return $row ? true: false;
+}
 ?>

@@ -304,8 +304,7 @@ footer {
 .usernamePlacement {
     font-size: 2rem;
     height: 40px;
-    background-color: blue;
-    color: white;
+    color: #333;
     width: 40%;
 }
 
