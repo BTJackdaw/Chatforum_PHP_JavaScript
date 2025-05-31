@@ -173,7 +173,7 @@ footer {
     text-align: center;
 }
 
-/* POSTS */
+/* Create Post! */
 .formPost-container {
     display: flex;
     justify-content: center;
@@ -245,7 +245,69 @@ footer {
     background: var(--orange-color);
 }
 
-/* POSTS */
+/* POSTS LIST*/
+
+.allPostList-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    font-family: 'Courier New', Courier, monospace;
+    padding: 60px;
+    margin-top: 40px;
+    box-sizing: border-box;
+}
+
+.allPostList-container h1 {
+    text-align: center;
+    color: white;
+    background-image: linear-gradient(to right,
+            #fe00a590 0%,
+            #fb33189e 50%,
+            #fe00a590 100%);
+    font-size: 2.5rem;
+    padding: 40px;
+    width: 80%;
+    margin-bottom: 40px;
+    border-radius: 30px;
+    box-shadow: 0 0 15px var(--shadow-color);
+
+}
+.allPostList-container {
+    padding: 40px;
+}
+
+ .post-container {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 1.5rem;
+    color: #333;
+    max-width: 80%;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    padding: 40px;
+    background-color: white;
+    border-radius: 10px;
+}
+
+.caption {
+    padding: 10px;
+    margin-top: 10px;
+    width: 50%;
+    background-color: #f8931f;
+    color: white;
+    border-radius: 10px;
+}
+
+.postText {
+    padding: 10px;
+}
+
+.usernamePlacement {
+    font-size: 2rem;
+    height: 40px;
+    background-color: blue;
+    color: white;
+    width: 40%;
+}
 
 /*ABOUT US*/
 .aboutUs-container {

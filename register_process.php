@@ -7,6 +7,7 @@ if (isset($_POST['submit'])) {    // Checks if we have a POST method called subm
     $email = $_POST['email'];
     $password = $_POST['password'];
     $repPassword = $_POST['repPassword'];
+    $accessRole = 'Normal';
 
     $errorEmpty = false; // Variable to check if an inputfield is empty on submit.
     $errorEmail = false; // Variable to check if the email-inputfield contains an input of a valid email-form.
@@ -60,20 +61,23 @@ if (isset($_POST['submit'])) {    // Checks if we have a POST method called subm
         $stmt->bindValue(':username', $username, SQLITE3_TEXT);
         $stmt->bindValue(':email', $email, SQLITE3_TEXT);
         $stmt->bindValue(':password', $hashedPassword, SQLITE3_TEXT);
-        $stmt->bindValue(':accessRole', 'Normal', SQLITE3_TEXT);
+        $stmt->bindValue(':accessRole', $accessRole, SQLITE3_TEXT);
 
+        
         // Executes the SQL-request that has been prepared.
         $result = $stmt->execute();
-        $db->close();
 
+        $id = $db->lastInsertRowID();
+        $db->close();
         // Depending on the result of the execution... 
         // if it succeeds send an success message about registration, and send user to login.php
         // else the execution failed, and user'll have to try again.
         if ($result) {
             session_start();
-            $_SESSION["userID"] = $existingUser['userID'];
-            $_SESSION["username"] = $existingUser['username'];
-            $_SESSION["accessRole"] = $existingUser['accessRole'];
+
+            $_SESSION["userID"] = $id;
+            $_SESSION["username"] = $username;
+            $_SESSION["accessRole"] =$accessRole;
 
             header('location: index.php');
             exit();

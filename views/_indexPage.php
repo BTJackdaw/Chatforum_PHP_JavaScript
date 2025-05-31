@@ -1,7 +1,3 @@
-<?php
-var_dump($_SESSION);
-?>
-
 <div class="container">
     <div class="thread-listing">
         <div class="recent-posts">
