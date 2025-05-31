@@ -182,8 +182,8 @@ footer {
 
 .form-post {
     padding: 40px;
-    width: 50%;
-    background-color: aquamarine;
+    width: 70%;
+    background-color: var(--light-orange-color);
     font-family: 'Courier New', Courier, monospace;
     color: #333;
 }
@@ -197,14 +197,14 @@ footer {
 
 }
 
-.form-post input {
+.post-form input {
     padding: 20px;
     width: 80%;
     border-radius: 10px;
     margin-bottom: 35px;
 }
 
-.form-post textarea {
+.post-form textarea {
     padding: 30px;
     width: 80%;
     height: 250px;
