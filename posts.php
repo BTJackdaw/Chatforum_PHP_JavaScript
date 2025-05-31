@@ -1,5 +1,5 @@
 <?php
     $title = 'All posts';
-    $view = 'views/postPage.php';
+    $view = 'views/postsPage.php';
     include('layout.php');
 ?>

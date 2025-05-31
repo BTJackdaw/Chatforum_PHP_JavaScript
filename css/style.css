@@ -5,6 +5,7 @@
     padding: 0;
     box-sizing: border-box;
 }
+
 /* Custom property aka. shortcuts to a specific color */
 :root {
     --pink-color: #fe00a5c0;
@@ -17,10 +18,11 @@
 }
 
 /* The whole website */
-html, body{
+html,
+body {
     height: 100%;
     margin: 0;
-    font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
 }
 
 /* Only the elements in body */
@@ -36,11 +38,9 @@ header {
     justify-content: space-between;
     align-items: center;
     padding: 70px;
-    background-image: linear-gradient(
-        to right,
-        var(--pink-color) 5%,
-        var(--light-orange-color) 100%
-    );
+    background-image: linear-gradient(to right,
+            var(--pink-color) 5%,
+            var(--light-orange-color) 100%);
     font-size: 1.5rem;
     color: white;
 }
@@ -100,11 +100,14 @@ nav ul li a:hover {
     color: rgb(245, 219, 219);
 }
 
-@media screen and (max-width: 600px){ /* Makes sure navbar will keep it's shape when the screen is smaller than 600px */
-    nav ul a, nav ul input{
+@media screen and (max-width: 600px) {
+
+    /* Makes sure navbar will keep it's shape when the screen is smaller than 600px */
+    nav ul a,
+    nav ul input {
         float: none;
         display: block;
-        text-align:left;
+        text-align: left;
         width: 100%;
         margin: 0;
         padding: 14px;
@@ -113,45 +116,45 @@ nav ul li a:hover {
 
 /* Dropdown styles */
 .dropdown-menu {
-  position: relative;
+    position: relative;
 }
 
 .dropbtn {
-  background: none;
-  border: none;
-  color: white;
-  font-size: inherit;
-  cursor: pointer;
-  padding: 10px;
+    background: none;
+    border: none;
+    color: white;
+    font-size: inherit;
+    cursor: pointer;
+    padding: 10px;
 }
 
 .dropContent {
-  display: none;
-  position: absolute;
-  background-color: white;
-  min-width: 160px;
-  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
-  z-index: 1;
-  top: 100%;
-  right: 0;
-  border-radius: 6px;
-  overflow: hidden;
+    display: none;
+    position: absolute;
+    background-color: white;
+    min-width: 160px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    z-index: 1;
+    top: 100%;
+    right: 0;
+    border-radius: 6px;
+    overflow: hidden;
 }
 
 .dropContent a {
-  color: black;
-  padding: 12px 16px;
-  display: block;
-  text-decoration: none;
+    color: black;
+    padding: 12px 16px;
+    display: block;
+    text-decoration: none;
 }
 
 .dropContent a:hover {
-  background-color: #f1f1f1;
+    background-color: #f1f1f1;
 }
 
 /* Show dropdown on hover */
 .dropdown-menu:hover .dropContent {
-  display: block;
+    display: block;
 }
 
 
@@ -161,44 +164,97 @@ footer {
     left: 0;
     bottom: 0;
     width: 100%;
-    background-image: linear-gradient(
-        to right,
-        var(--pink-color) 0%,
-        var(--light-orange-color) 100%
-    );
+    background-image: linear-gradient(to right,
+            var(--pink-color) 0%,
+            var(--light-orange-color) 100%);
     padding: 60px;
     color: white;
     text-align: center;
 }
 
 /* POSTS */
-
-
-
-/* POSTS */
-
-/*ABOUT US*/
-.aboutUs-container{
+.formPost-container {
     display: flex;
     justify-content: center;
     align-items: center;
     font-family: 'Courier New', Courier, monospace;
 }
 
-.info-container{
+.form-post {
+    padding: 40px;
+    width: 50%;
+    background-color: aquamarine;
+    font-family: 'Courier New', Courier, monospace;
+    color: #333;
+}
+
+.form-post h2 {
+    font-size: 2rem;
+}
+
+.form-post label {
+    font-size: 18px;
+
+}
+
+.form-post input {
+    padding: 20px;
+    width: 80%;
+    border-radius: 10px;
+    margin-bottom: 35px;
+}
+
+.form-post textarea {
+    padding: 30px;
+    width: 80%;
+    height: 250px;
+    border-radius: 10px;
+}
+
+.uploadPic-btn {
+    padding: 2px;
+}
+
+.post-btn {
+    width: 30%;
+    padding: 15px;
+    background: #f8931f;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: #fff;
+    font-weight: 500;
+    margin-bottom: 20px;
+    transition: 0, 5 s;
+}
+
+.post-btn:hover {
+    background: var(--orange-color);
+}
+
+/* POSTS */
+
+/*ABOUT US*/
+.aboutUs-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+.info-container {
     text-align: center;
     width: 70%;
     padding: 2px;
     color: white;
 }
 
-.info-container h1{
-   background-image: linear-gradient(
-    to right,
-    #fe00a590 0%,
-    #fb33189e 50%,
-    #fe00a590 100%
-   );
+.info-container h1 {
+    background-image: linear-gradient(to right,
+            #fe00a590 0%,
+            #fb33189e 50%,
+            #fe00a590 100%);
     font-size: 2.5rem;
     padding: 40px;
     margin-top: 80px;
@@ -207,7 +263,7 @@ footer {
     box-shadow: 0 0 15px var(--shadow-color);
 }
 
-.info-container h2{
+.info-container h2 {
     font-size: 2rem;
     background: #f8931f;
     padding: 20px;
@@ -225,13 +281,11 @@ footer {
     background-color: white;
     border-radius: 10px;
     color: #333;
-    text-align: left;
-
 }
 
 /* Login / Register */
 
-.form-container{
+.form-container {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -259,7 +313,8 @@ footer {
     margin-bottom: 20px;
 }
 
-.form-box input, select {
+.form-box input,
+select {
     width: 100%;
     padding: 12px;
     font-size: 18px;
@@ -289,10 +344,10 @@ footer {
     color: #fff;
     font-weight: 500;
     margin-bottom: 20px;
-    transition: 0,5 s;
+    transition: 0, 5 s;
 }
 
-.logReg-btn:hover{
+.logReg-btn:hover {
     background: var(--orange-color);
 }
 
@@ -308,21 +363,21 @@ footer {
     text-decoration: dotted;
 }
 
-.form-container p a:hover{
+.form-container p a:hover {
     text-decoration: underline;
 }
 
 /* Error messages */
-.form-error{
+.form-error {
     color: red;
     font-weight: bold;
 }
 
-.form-success{
+.form-success {
     color: green;
     font-weight: bold;
 }
 
-.input-error{
+.input-error {
     border: 4px solid red;
 }
