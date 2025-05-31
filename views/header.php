@@ -41,11 +41,27 @@
 //   </nav>
 //   ';
 // }
-
-
-
 ?>
 
+    <nav>
+    <ul class="dropMenu-list">
+      <li><a href="index.php">Home</a></li>
+      <li><a href="posts.php">Posts</a></li>
+      <li><a href="about.php">About Us</a></li>
+
+<?php if(isset($_SESSION["userID"])): ?>
+<li class="dropdown-menu">
+         <a href="javascript:void(0)" class="dropbtn"><?= $_SESSION['username'] ?></a>
+        <div class="dropContent">
+          <a href="profile.php">Profile</a>
+           <a href="logout_process.php">Logout</a>
+         </div>
+      </li>
+<?php else: ?>
+  <li><a href="login.php">Login</a></li>
+  <?php endif; ?>
+</ul>
+</nav>
 </header>
 
 
