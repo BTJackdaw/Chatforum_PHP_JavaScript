@@ -111,6 +111,50 @@ nav ul li a:hover {
     }
 }
 
+/* Dropdown styles */
+.dropdown-menu {
+  position: relative;
+}
+
+.dropbtn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: inherit;
+  cursor: pointer;
+  padding: 10px;
+}
+
+.dropContent {
+  display: none;
+  position: absolute;
+  background-color: white;
+  min-width: 160px;
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+  z-index: 1;
+  top: 100%;
+  right: 0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.dropContent a {
+  color: black;
+  padding: 12px 16px;
+  display: block;
+  text-decoration: none;
+}
+
+.dropContent a:hover {
+  background-color: #f1f1f1;
+}
+
+/* Show dropdown on hover */
+.dropdown-menu:hover .dropContent {
+  display: block;
+}
+
+
 /* Footer */
 
 footer {

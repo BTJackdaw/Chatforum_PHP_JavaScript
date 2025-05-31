@@ -1,5 +1,7 @@
 <?php
 
+include 'isUsedInDB.php';
+
 if(isset($_POST['submit'])){    // Checks if we have a POST method called submit (and if we clicked it).
     $username = $_POST['username'];  // The variabels here are from the JavaScript tags, aka. the variables that copies the values of the inputs in register-form.
     $email = $_POST['email'];
@@ -27,35 +29,37 @@ if(isset($_POST['submit'])){    // Checks if we have a POST method called submit
         $errorRepeat = true;
     }
     
+    if(isEmailUsed($email)){
+        echo "<span class='form-error'>The email is already in use!</span>";
+        $errorEmailUsed = true;
+    }
+
     if(isUsernameUsed($username)){
         echo "<span class='form-error'>The username is already in use!</span>";
         $errorUsernameUsed = true;
     }
 
-    // if(isEmailUsed($email)){
-    //     echo "<span class='form-error'>The email is already in use!</span>";
-    //     $errorEmailUsed = true;
-    // }
+
 
     if((!$errorEmpty && !$errorEmail && !$errorRepeat && !$errorUsernameUsed && !$errorEmailUsed)){
 
-        // Salt and Hash the given password
-        $salt = bin2hex(random_bytes(16)); // Creates salt
-        $combinedPassword = $password . $salt;             // Combine salt and password
+ // I have seen two different versions of salt and hash, that you should make a manually provide a salt, and separately store it in the database, and the other
+ // version that says password_hash(); makes a salt on it's own. I have tried to make a manual salt, and it didn't work. So'll listen to this official php.net that says
+ // password_hash(); makes it's own salt, and that works seamlessly. If you do not accept this as a, please explain it to me.
+ // Source: https://www.php.net/manual/en/faq.passwords.php
 
-        // Creates a variable for password to store in database, and hashes the $combinedPassword
-        $hashedPassword = password_hash($combinedPassword, PASSWORD_BCRYPT);
+        // Creates a salt and a hash for the password using the BCRYPT algorithm. This is what'll store in the database, instead of the original password.
+        $hashedPassword = password_hash($password, PASSWORD_BCRYPT);
 
         $db = new SQLite3('db/database.db');
 
         // Prepares a SQL-REQUEST, to register user that prevents SQL-INJECTOINS.
-        $stmt = $db->prepare("INSERT INTO user (username, email, password, salt, accessRole) VALUES (:username, :email, :password, :salt, :accessRole)");
+        $stmt = $db->prepare("INSERT INTO user (username, email, password, accessRole) VALUES (:username, :email, :password, :accessRole)");
         
         // Binds the values of the params to the user inputs in the register-form.
         $stmt->bindValue(':username',$username, SQLITE3_TEXT);
         $stmt->bindValue(':email',$email, SQLITE3_TEXT);
         $stmt->bindValue(':password',$hashedPassword, SQLITE3_TEXT);
-        $stmt->bindValue(':salt',$salt, SQLITE3_TEXT);
         $stmt->bindValue(':accessRole','Normal', SQLITE3_TEXT);
         
         // Executes the SQL-request that has been prepared.
@@ -66,6 +70,11 @@ if(isset($_POST['submit'])){    // Checks if we have a POST method called submit
         // if it succeeds send an success message about registration, and send user to login.php
         // else the execution failed, and user'll have to try again.
         if($result){  
+            session_start();
+                $_SESSION["userID"] = $existingUser['userID'];
+    $_SESSION["username"] = $existingUser['username'];
+    $_SESSION["accessRole"] = $existingUser['accessRole'];
+
             header('location: login.php');
             exit();
         }
@@ -75,7 +84,7 @@ if(isset($_POST['submit'])){    // Checks if we have a POST method called submit
         }
         }
     else{
-        echo "<span class='form-error'>There was an error UTAN VAR_DUMP!</span>";
+        echo "<span class='form-error'>There was an error</span>";
     }
 
 }
@@ -83,37 +92,6 @@ else{
     echo "There was an error!";
     var_dump($_POST);
 }
-
-// if ($_SERVER["REQUEST_METHOD"] !== "POST") {
-//     exit();
-// }
-
-// $username = $_POST["username"];
-// $email = $_POST["email"];
-// $password = $_POST["password"];
-
-// $salt = bin2hex(random_bytes(16));
-// $hash = password_hash($password . $salt, PASSWORD_BCRYPT);
-
-// $db = new SQLite3('db/database.db');
-
-// $stmt = $db->prepare("INSERT INTO user (username, email, password, salt, accessRole) VALUES (:username, :email, :password, :salt, :accessRole)");
-
-// $stmt->bindValue(':username', $username, SQLITE3_TEXT);
-// $stmt->bindValue(':email', $email, SQLITE3_TEXT);
-// $stmt->bindValue(':password', $hash, SQLITE3_TEXT);
-// $stmt->bindValue(':salt', $salt, SQLITE3_TEXT);
-// $stmt->bindValue(':accessRole', 'Normal', SQLITE3_TEXT);
-
-// $result = $stmt->execute();
-
-// if ($result) {
-//     echo "User inserted successfully.<br>";
-
-// } 
-// else {
-//     echo "Insert failed: " . $db->lastErrorMsg() . "<br>";
-// }
 
 ?>
 

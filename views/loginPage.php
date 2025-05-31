@@ -18,7 +18,7 @@
                 <label for="password">Password</label>
                 <input id="login-password" type="password" name="password" placeholder="*******" required>
                 <br><br>
-                <button class="logReg-btn" type="submit" value="Submit">Login</button>
+                <button name="submit" class="logReg-btn" type="submit" value="Submit">Login</button>
                 <p id="form-message"></p>
                 <p> Don't have an account? <a href="register.php">Register here!</a></p>
             </form>

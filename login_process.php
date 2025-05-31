@@ -13,19 +13,17 @@ if(isset($_POST['submit'])){ // Checks if we have a POST method called submit (a
         return;
     }
 
-    $userExists = getUser($username);
+    $doesUsernameExist = isUsernameUsed($username);
 
-    if(!$userExists){
-        echo "<span class='form-error'>User doesn't exist!>";
+    if(!$doesUsernameExist){
+        echo "<span class='form-error'>User doesn't exist!</span>";
         return;
     }
+    
+    $existingUser = getUser($username);
+    $dbPassword = $existingUser['password'];
 
-    $dbPassword = $userExists['password'];
-    $salt = $userExists['salt'];
-
-    $hashedPassword = password_hash($password . $salt, PASSWORD_DEFAULT);
-
-    $passwordCheck = password_verify($hashedPassword, $dbPassword);
+    $passwordCheck = password_verify($password, $dbPassword);
 
     if($passwordCheck === false){
         echo 'Wrong password';
@@ -33,6 +31,10 @@ if(isset($_POST['submit'])){ // Checks if we have a POST method called submit (a
     }
 
     session_start();
+    $_SESSION["userID"] = $existingUser['userID'];
+    $_SESSION["username"] = $existingUser['username'];
+    $_SESSION["accessRole"] = $existingUser['accessRole'];
+   
     header("Location: index.php");
 
     }
