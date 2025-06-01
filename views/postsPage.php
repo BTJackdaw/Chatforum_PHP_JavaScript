@@ -8,7 +8,7 @@ if (isset($_SESSION['userID'])) {
 
 <?php if (isset($_SESSION['userID'])): ?>
     <section class="allPostList-container">
-        <h1>All posts</h1>
+        <h1 class="fancyHeading">All posts</h1>
 
         <!-- Container för recensionerna -->
         <div class="post">
@@ -25,8 +25,8 @@ if (isset($_SESSION['userID'])) {
                 echo "<h2 class='caption'>" . ($row['caption']) . "</h2>";
                 echo "<p class='postText'>" . ($row['postText']) . "</p>";
                 echo "<p class='usernamePlacement'>" . 'Posted by: ' . ($row['username']) . "</p>";
-                echo "</div>";
                 echo "<button><a href=''></a>Open commentsection...</button>";
+                echo "</div>";
             }
             ?>
         </div>
@@ -34,7 +34,7 @@ if (isset($_SESSION['userID'])) {
 
 <?php else: ?>
     <section class="allPostList-container">
-        <h1>All posts</h1>
+        <h1 class="fancyHeading">All posts</h1>
 
         <!-- Container för recensionerna -->
         <div class="post">
@@ -48,11 +48,11 @@ if (isset($_SESSION['userID'])) {
 
                 // Echoes out the caption and text of the post + the username of the author.
                 echo "<div class='post-container'>";
-                echo "<p class='usernamePlacement'>" . 'Posted by: ' . ($row['username']) . "</p>";
                 echo "<h2 class='caption'>" . ($row['caption']) . "</h2>";
                 echo "<p class='postText'>" . ($row['postText']) . "</p>";
+                echo "<p class='usernamePlacement'>" . 'Posted by: ' . ($row['username']) . "</p>";
                 echo "<form method='POST' onsubmit='return confirm('You'll need to login to see comments \n Do you want to login?');'>
-                    <input type ='submit' name='delete_account' value='Delete Account'/>
+                    <input type ='submit' name='delete_account' value='Login to see'/>
                 </form>";
                 echo "</div>";
             }

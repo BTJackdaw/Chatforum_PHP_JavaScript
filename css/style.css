@@ -25,6 +25,10 @@ body {
     font-family: 'Times New Roman', Times, serif;
 }
 
+main {
+    flex: 1;
+}
+
 /* Only the elements in body */
 body {
     background-color: var(--body-color);
@@ -45,7 +49,7 @@ header {
     color: white;
 }
 
-/* the logo */
+/* The logo */
 .logo {
     display: flex;
     align-items: left;
@@ -173,25 +177,62 @@ footer {
     text-align: center;
 }
 
+
+/* INDEX PAGE */
+.indexHeadings{
+        background-image: linear-gradient(to right,
+            #fe00a590 0%,
+            #fb33189e 50%,
+            #fe00a590 100%);
+    font-size: 2.5rem;
+    padding: 40px;
+    margin-top: 80px;
+    margin-bottom: 40px;
+    border-radius: 30px;
+    color: white;
+    box-shadow: 0 0 15px var(--shadow-color);
+    width: 80%;
+}
+
+/* POST PAGE */
 /* Create Post! */
+
+.fancyHeading {
+    text-align: center;
+    color: white;
+    background-image: linear-gradient(to right,
+            #fe00a590 0%,
+            #fb33189e 50%,
+            #fe00a590 100%);
+    font-size: 2.5rem;
+    padding: 40px;
+    width: 80%;
+    max-width: 1000px;
+    border-radius: 30px;
+    margin: 0 auto 40px auto;
+    box-shadow: 0 0 15px var(--shadow-color);
+}
+
 .formPost-container {
     display: flex;
+    flex-direction: column;
     justify-content: center;
     align-items: center;
     font-family: 'Courier New', Courier, monospace;
     text-align: center;
+    margin-top: 40px;
 }
 
 .form-post {
-    padding: 20px;
-    width: 100%;
-    max-width: 1000px;
-    background-color: var(--light-orange-color);
+    width: 60%;
+    padding: 30px;
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px var(--shadow-color);
     font-family: 'Courier New', Courier, monospace;
     color: #333;
-    border-radius: 20px;
     box-sizing: border-box;
-    box-shadow: 0 0 15px var(--shadow-color);
+    margin: 20px auto;
 }
 
 .form-post h2 {
@@ -200,18 +241,23 @@ footer {
 
 .form-post label {
     display: block;
-    font-size: 22px;
-    font-weight: bold;
-
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 8px;
+    text-align: left;
 }
 
 #post-caption,
 #post-text {
-    box-sizing: border-box;
-    border-radius: 10px;
     width: 80%;
-    padding: 30px;
+    padding: 12px;
+    background: #f3bc0727;
+    border-radius: 6px;
+    border: none;
+    margin-bottom: 20px;
     font-size: 18px;
+    font-family: 'Courier New', Courier, monospace;
+    box-sizing: border-box;
 }
 
 #post-caption {
@@ -220,7 +266,7 @@ footer {
 }
 
 #post-text {
-    height: 250px;
+    height: 200px;
 }
 
 .uploadPic-btn {
@@ -228,8 +274,8 @@ footer {
 }
 
 .post-btn {
-    width: 30%;
     padding: 15px;
+    width: 20%;
     background: #f8931f;
     border-radius: 6px;
     border: none;
@@ -250,61 +296,55 @@ footer {
 .allPostList-container {
     display: flex;
     flex-direction: column;
+    justify-content: center;
     align-items: center;
     font-family: 'Courier New', Courier, monospace;
-    padding: 60px;
-    margin-top: 40px;
+    padding: 60px 20px;
+    margin: 0 auto;
     box-sizing: border-box;
-}
-
-.allPostList-container h1 {
     text-align: center;
-    color: white;
-    background-image: linear-gradient(to right,
-            #fe00a590 0%,
-            #fb33189e 50%,
-            #fe00a590 100%);
-    font-size: 2.5rem;
-    padding: 40px;
-    width: 80%;
-    margin-bottom: 40px;
-    border-radius: 30px;
-    box-shadow: 0 0 15px var(--shadow-color);
-
 }
+
 .allPostList-container {
     padding: 40px;
 }
 
- .post-container {
+.post-container {
     font-family: 'Times New Roman', Times, serif;
     font-size: 1.5rem;
     color: #333;
-    max-width: 80%;
-    margin-top: 20px;
-    margin-bottom: 20px;
+    width: 80%; /* Anpassa efter smak */
+    margin: 20px auto; /* Centrera horisontellt + spacing */
     padding: 40px;
     background-color: white;
     border-radius: 10px;
+    text-align: left;
 }
 
 .caption {
-    padding: 10px;
-    margin-top: 10px;
-    width: 50%;
+    display: inline-block;
     background-color: #f8931f;
     color: white;
+    padding: 10px 15px;
     border-radius: 10px;
+    margin-top: 10px;
+    font-weight: bold;
+    max-width: 100%;
+    word-wrap: break-word; 
 }
 
 .postText {
-    padding: 10px;
+    margin-top: 20px;
+    border-radius: 10px;
+    padding: 20px;
+    background-color: rgba(249, 209, 209, 0.669);
 }
 
 .usernamePlacement {
-    font-size: 2rem;
+    margin-top: 10px;
+    font-size: 1.5rem;
     height: 40px;
-    color: #333;
+    color: purple;
     width: 40%;
 }
 

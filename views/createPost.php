@@ -1,6 +1,6 @@
 <div class="formPost-container">
+    <h2 class="fancyHeading">Make a post</h2>
     <div class="form-post">
-        <h2>Make new post!</h2>
         <form name="post-form" action="post-it_process.php" onsubmit="return validatePostInputs()" method="post">
             <label for="post-caption">Caption</label>
             <input id="post-caption" type="text" name="caption" placeholder="Write the caption here..." maxlength="150" required>
