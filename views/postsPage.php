@@ -13,7 +13,7 @@ if (isset($_SESSION['userID'])) {
         <div class="post">
             <?php
             // Fetches all posts from the database, where the latest post will be shown first due to DESC.
-            $results = $db->query("SELECT post.caption, post.postText, user.username 
+            $results = $db->query("SELECT post.postID, post.caption, post.postText, user.username 
             FROM post 
             JOIN user ON post.userID = user.userID
             ORDER BY post.postID DESC");
