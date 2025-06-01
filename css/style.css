@@ -348,6 +348,10 @@ footer {
     width: 40%;
 }
 
+.singularPost-container {
+    min-height: 100vh;
+}
+
 /* CREATE COMMENT */
 
 .formComment-container {
