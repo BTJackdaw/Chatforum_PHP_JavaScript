@@ -179,8 +179,8 @@ footer {
 
 
 /* INDEX PAGE */
-.indexHeadings{
-        background-image: linear-gradient(to right,
+.indexHeadings {
+    background-image: linear-gradient(to right,
             #fe00a590 0%,
             #fb33189e 50%,
             #fe00a590 100%);
@@ -313,8 +313,10 @@ footer {
     font-family: 'Times New Roman', Times, serif;
     font-size: 1.5rem;
     color: #333;
-    width: 80%; /* Anpassa efter smak */
-    margin: 20px auto; /* Centrera horisontellt + spacing */
+    width: 80%;
+    /* Anpassa efter smak */
+    margin: 20px auto;
+    /* Centrera horisontellt + spacing */
     padding: 40px;
     background-color: white;
     border-radius: 10px;
@@ -330,7 +332,7 @@ footer {
     margin-top: 10px;
     font-weight: bold;
     max-width: 100%;
-    word-wrap: break-word; 
+    word-wrap: break-word;
 }
 
 .postText {

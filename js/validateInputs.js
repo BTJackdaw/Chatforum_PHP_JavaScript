@@ -108,20 +108,3 @@ function validatePostInputs() {
    return !validationError;
 
 }
-
-// function validatePicture(){
-//    var pictureInput = document.getElementById('post-picture');
-//    var picturePath = pictureInput.value;
-//    var allowedFileTypes = /(\.jpg|\.jpeg|\.png|\.gif)$/i; // Explains what filetypes are allowed.
-
-//    let validationError = false;
-
-//    // If the filetype isn't a jpg,jpeg,png or gif, the post-pictures path will be removed (therefore it cannot get stored).
-//    if(!allowedFileTypes.exec(picturePath)){
-//       alert('Invalid file type, use jpg, please use jpeg, png or gif');
-//       picturePath.value = '';   // Prevents unvalid file types to be attached (removes them from the post-picture input).
-//       let validationError = true;
-//    }
-
-//    return !validationError;
-// }

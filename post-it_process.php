@@ -41,13 +41,12 @@ if (isset($_POST['submit'])) {    // Checks if we have a POST method called subm
 
         $result = $stmt->execute();
 
-        if ($result) {
-            echo "Här ska vi se till att posten postas!";
-        } else {
+        if (!$result) {
             echo "Couldn't connect to database. Error: " . $db->lastErrorMsg();
             exit();
         }
         $db->close();
+        header("location: posts.php");
     }
 } else {
     echo "Post method failed!";

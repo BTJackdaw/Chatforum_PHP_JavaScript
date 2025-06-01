@@ -1,5 +1,5 @@
 <div class="formPost-container">
-    <h2 class="fancyHeading">Make a post</h2>
+    <h2 class="fancyHeading">Make your own post</h2>
     <div class="form-post">
         <form name="post-form" action="post-it_process.php" onsubmit="return validatePostInputs()" method="post">
             <label for="post-caption">Caption</label>
@@ -8,7 +8,7 @@
             <label for="post-text">Text</label>
             <textarea id="post-text" name="postText" placeholder="Write the rest here..." maxlength="1000" required></textarea>
             <br>
-            <button class="post-btn" type="submit" name="submit">Post here!</button>
+            <button class="post-btn" type="submit" name="submit">Publish</button>
             <p class="form-message"></p>
         </form>
     </div>

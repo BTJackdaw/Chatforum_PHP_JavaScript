@@ -1,0 +1,27 @@
+Inlämningsuppgift för: Klara Fernström
+Betyg-nivå: siktar på G.
+Kommentarer: På engelska (förutom i detta dokumment).
+
+
+Min struktur:
+
+Mapp: css
+Innehåller endast en css-fil för styling.
+
+Mapp: db
+Innehåller databasen för projektet.
+
+Mapp: images
+Innehåller endast bilder som jag använder för symboler. Dessa är tagna från www.freepik.com
+
+Mapp: js
+Innehåller JavaScript validering.
+
+Mapp: views
+Här ligger alla mina php filer som är mer html baserade.
+
+Utanför mapparna:
+layout.php laddar alltid header, en specifik view och en footer. View-inladdningens filer är alla filer som heter
+login.php, posts.php som inte har något extra till namnet.
+
+Om namnet innehåller _process är det php-validering (dvs. serverside validering).
