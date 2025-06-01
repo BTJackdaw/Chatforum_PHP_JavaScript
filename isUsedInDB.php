@@ -46,3 +46,16 @@ function getPost($postID)
     $db->close();
     return $row ? true : false;
 }
+
+function getComments($postID){
+    $db = new SQLITE3('db/database.db');
+    $stmt = $db->prepare("SELECT comment.commentText, user.username, post.postID
+    FROM comment
+    JOIN user ON comment.userID = user.userID
+    WHERE postID = :postID");
+    $stmt->bindValue(":postID", $postID, SQLITE3_INTEGER);
+    $result = $stmt->execute();
+    $row = $result->fetchArray(SQLITE3_ASSOC);
+    $db->close();
+    return $row ? true : false;
+}
