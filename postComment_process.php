@@ -5,7 +5,6 @@ var_dump($_SESSION);
 
 if (isset($_POST['submit'])) {    // Checks if we have a POST method called submit (and if we clicked it).
     $commentText = $_POST['commentText'];
-
     $userID = $_SESSION['userID'];
     $username = $_SESSION['username'];
 
@@ -19,8 +18,8 @@ if (isset($_POST['submit'])) {    // Checks if we have a POST method called subm
         $errorEmpty = true;
     }
 
-    if (strlen($commentText) > 1000) {
-        echo "<span class='form-error'> Post too long! Max 1000 characters.</span>";
+    if (strlen($commentText) > 500) {
+        echo "<span class='form-error'> Comment is too long! Max 500 characters.</span>";
         $errorTooLongCom = true;
     }
 
@@ -29,18 +28,17 @@ if (isset($_POST['submit'])) {    // Checks if we have a POST method called subm
 
         $stmt = $db->prepare("INSERT INTO post (commentText, postID, userID) VALUES ( :commentText, :postID, :userID)");
         $stmt->bindValue(':commentText', $commentText, SQLITE3_TEXT);
-                $stmt->bindValue(':postID', $postID, SQLITE3_TEXT);
+        $stmt->bindValue(':postID', $postID, SQLITE3_TEXT);
         $stmt->bindValue(':userID', $userID, SQLITE3_INTEGER);
 
         $result = $stmt->execute();
 
-        if ($result) {
-            echo "Här ska vi se till att posten postas!";
-        } else {
+        if (!$result) {
             echo "Couldn't connect to database. Error: " . $db->lastErrorMsg();
             exit();
         }
         $db->close();
+        header("location: singularPost.php");
     }
 } else {
     echo "Post method failed!";
@@ -49,23 +47,18 @@ if (isset($_POST['submit'])) {    // Checks if we have a POST method called subm
 ?>
 
 <script>
-    $("#post-caption, #post-text").removeClass("input-error");
+    $("#commentText").removeClass("input-error");
 
     var errorEmpty = "<?php echo $errorEmpty; ?>";
-    var errorTooLongCap = "<?php echo $errorTooLongCap; ?>";
-    var errorTooLongPost = "<?php echo $errorTooLongPost; ?>";
+    var errorTooLongCom = "<?php echo $errorTooLongCom; ?>";
 
 
-    // adds the class input-error to caption and postText
+    // adds the class input-error to commentText
     if (errorEmpty == true) {
-        $("#post-caption, #post-text").addClass("input-error");
+        $("#commentText").addClass("input-error");
     }
 
-    if (errorTooLongCap == true) {
-        $("#post-caption").addClass("input-error");
-    }
-
-    if (errorTooLongPost == true) {
-        $("#post-text").addClass("input-error");
+    if (errorTooLongCom == true) {
+        $("#commentText").addClass("input-error");
     }
 </script>

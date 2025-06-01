@@ -108,3 +108,27 @@ function validatePostInputs() {
    return !validationError;
 
 }
+
+function validateCommentInputs(){
+      console.log("Formulär skickas?");
+   let commentText = document.forms["comment-form"]["commentText"].value;
+
+   let formMsg = document.querySelector('.form-message');
+   formMsg.innerHTML = ""; // Clear previous error messages!
+
+   let validationError = false;
+
+   if (commentText.length <= 0) {
+      formMsg.innerHTML = "You must write a comment, to publish a comment!";
+      validationError = true;
+      return validationError;
+   }
+
+   if (commentText.length > 500) {
+      formMsg.innerHTML = "The textfield cannot be longer than 1000 characters!";
+      validationError = true;
+      return validationError;
+   }
+
+   return !validationError;
+}
