@@ -26,7 +26,7 @@ if (isset($_SESSION['userID'])) {
                 echo "<h2 class='caption'>" . htmlspecialchars($row['caption']) . "</h2>";
                 echo "<p class='postText'>" . htmlspecialchars($row['postText']) . "</p>";
                 echo "<p class='usernamePlacement'>" . 'Posted by: ' . htmlspecialchars($row['username']) . "</p>";
-                echo "<a href='singularPost.php?postID=$postID'><button>Read More...</button></a>";
+                echo "<a href='singularPost.php?postID=$postID'><button class='readMore-btn'>Read More...</button></a>";
                 echo "</div>";
             }
             ?>
@@ -52,7 +52,7 @@ if (isset($_SESSION['userID'])) {
                 echo "<h2 class='caption'>" . ($row['caption']) . "</h2>";
                 echo "<p class='postText'>" . ($row['postText']) . "</p>";
                 echo "<p class='usernamePlacement'>" . 'Posted by: ' . ($row['username']) . "</p>";
-                echo "Här vill jag ha en altert om att man måste vara inloggad";
+                echo "<button class='readMore-btn' onclick='alert(\"You must be logged in to see comments!\")'>Read more...</button>";
                 echo "</div>";
             }
             ?>

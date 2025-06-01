@@ -37,8 +37,9 @@ function getPost($postID)
 {
     $db = new SQLITE3('db/database.db');
     $stmt = $db->prepare("SELECT post.caption, post.postText, user.username 
-    FROM post WHERE postID = :postID
-    JOIN user ON post.userID = user.userID");
+    FROM post
+    JOIN user ON post.userID = user.userID
+    WHERE postID = :postID");
     $stmt->bindValue(":postID", $postID, SQLITE3_INTEGER);
     $result = $stmt->execute();
     $row = $result->fetchArray(SQLITE3_ASSOC);

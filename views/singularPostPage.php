@@ -1,6 +1,7 @@
 <?php
 $db = new SQLite3('db/database.db');
 $postID = $_GET['postID'] ?? null;
+include('isUsedInDB.php');
 
 
 if ($postID){
