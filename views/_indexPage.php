@@ -8,7 +8,7 @@ $db = new SQLite3('db/database.db');
 
 <?php if (isset($_SESSION['userID'])): ?>
     <section class="allPostList-container">
-        <h1 class="fancyHeading">All posts</h1>
+        <h1 class="fancyHeading">Latest posts</h1>
 
         <div class="post">
             <?php

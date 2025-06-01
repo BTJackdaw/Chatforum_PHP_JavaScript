@@ -11,7 +11,7 @@ include('isUsedInDB.php');
 
 if ($postID){
     $postData = getPost($postID);
-    include('commentSection.php');
+    var_dump($postData);
 
     echo "<div class='post-container'>";
     echo "<h2 class='caption'>" . ($postData['caption']) . "</h2>";
@@ -19,6 +19,8 @@ if ($postID){
     echo "<p class='usernamePlacement'>" . 'Posted by: ' . ($postData['username']) . "</p>";
     echo "<button>Comment here!</button>";
     echo "</div>";
+
+    include('commentSection.php');
     }
 $db->close();
 
