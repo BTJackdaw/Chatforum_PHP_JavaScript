@@ -348,6 +348,50 @@ footer {
     width: 40%;
 }
 
+/* CREATE COMMENT */
+
+.formComment-container {
+ background-color: blue;
+ padding: 40px;   
+}
+
+.comment-post {
+    background-color: green;
+    padding: 30px;
+}
+
+.commentHeading {
+    background-color: purple;
+    padding: 10px;
+}
+
+.comment-post textarea{
+    padding: 20px;
+    color: white;
+    font-size: 20px;
+}
+
+.comment-post label {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.comment-btn {
+    padding: 15px;
+    width: 20%;
+    background: #f8931f;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: #fff;
+    font-weight: 500;
+    margin-bottom: 20px;
+    transition: 0, 5 s;
+}
+
+/* COMMENT SECTION */
+
 /*ABOUT US*/
 .aboutUs-container {
     display: flex;

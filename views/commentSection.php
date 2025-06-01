@@ -8,6 +8,7 @@ include('isUsedInDB.php');
     }
     return $comments;
 
+    
 ?>
 
 

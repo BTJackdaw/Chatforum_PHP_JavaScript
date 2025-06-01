@@ -9,7 +9,7 @@ $postID = $_GET['postID'] ?? null;
 include('isUsedInDB.php');
 
 
-if ($postID){
+if ($postID) {
     $postData = getPost($postID);
     var_dump($postData);
 
@@ -17,11 +17,10 @@ if ($postID){
     echo "<h2 class='caption'>" . ($postData['caption']) . "</h2>";
     echo "<p class='postText'>" . ($postData['postText']) . "</p>";
     echo "<p class='usernamePlacement'>" . 'Posted by: ' . ($postData['username']) . "</p>";
-    echo "<button>Comment here!</button>";
-    echo "</div>";
-
+    echo "<button onclick=\"document.getElementById('commentForm').style.display='block'\">Comment here!</button>";
     include('commentSection.php');
-    }
+    echo "</div>";
+}
 $db->close();
 
 ?>
