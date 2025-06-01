@@ -7,7 +7,6 @@ if (isset($_POST['submit'])) {    // Checks if we have a POST method called subm
     $email = $_POST['email'];
     $password = $_POST['password'];
     $repPassword = $_POST['repPassword'];
-    $accessRole = 'Normal';
 
     $errorEmpty = false; // Variable to check if an inputfield is empty on submit.
     $errorEmail = false; // Variable to check if the email-inputfield contains an input of a valid email-form.
@@ -55,13 +54,12 @@ if (isset($_POST['submit'])) {    // Checks if we have a POST method called subm
         $db = new SQLite3('db/database.db');
 
         // Prepares a SQL-REQUEST, to register user that prevents SQL-INJECTOINS.
-        $stmt = $db->prepare("INSERT INTO user (username, email, password, accessRole) VALUES (:username, :email, :password, :accessRole)");
+        $stmt = $db->prepare("INSERT INTO user (username, email, password) VALUES (:username, :email, :password)");
 
         // Binds the values of the params to the user inputs in the register-form.
         $stmt->bindValue(':username', $username, SQLITE3_TEXT);
         $stmt->bindValue(':email', $email, SQLITE3_TEXT);
         $stmt->bindValue(':password', $hashedPassword, SQLITE3_TEXT);
-        $stmt->bindValue(':accessRole', $accessRole, SQLITE3_TEXT);
 
         
         // Executes the SQL-request that has been prepared.
@@ -77,7 +75,6 @@ if (isset($_POST['submit'])) {    // Checks if we have a POST method called subm
 
             $_SESSION["userID"] = $id;
             $_SESSION["username"] = $username;
-            $_SESSION["accessRole"] =$accessRole;
 
             header('location: index.php');
             exit();

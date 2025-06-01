@@ -19,7 +19,6 @@
         <li class="dropdown-menu">
           <a href="javascript:void(0)" class="dropbtn"><?= $_SESSION['username'] ?></a>
           <div class="dropContent">
-            <a href="profile.php">Profile</a>
             <a href="logout_process.php">Logout</a>
           </div>
         </li>
