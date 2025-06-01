@@ -1,4 +1,4 @@
-<div class="formComment-container" id="commentForm" style="display:none;>
+<div class="formComment-container" id="commentForm" style="display:none;">
     <div class="comment-post">
         <h2 class="commentHeading">Write your comment</h2>
         <form name="comment-form" action="postComment_process.php" onsubmit="return validateCommentInputs()" method="post">
