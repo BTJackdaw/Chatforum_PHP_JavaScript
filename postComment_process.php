@@ -7,6 +7,7 @@ if (isset($_POST['submit'])) {    // Checks if we have a POST method called subm
     $commentText = $_POST['commentText'];
     $userID = $_SESSION['userID'];
     $username = $_SESSION['username'];
+    $postID = $_POST['postID'];
 
     // caption and postText errors
     $errorEmpty = false;
@@ -26,11 +27,10 @@ if (isset($_POST['submit'])) {    // Checks if we have a POST method called subm
     if ((!$errorEmpty && !$errorTooLongCom)) {
         $db = new SQLite3('db/database.db');
 
-        $stmt = $db->prepare("INSERT INTO post (commentText, postID, userID) VALUES ( :commentText, :postID, :userID)");
+        $stmt = $db->prepare("INSERT INTO comment (commentText, postID, userID) VALUES ( :commentText, :postID, :userID)");
         $stmt->bindValue(':commentText', $commentText, SQLITE3_TEXT);
         $stmt->bindValue(':postID', $postID, SQLITE3_TEXT);
         $stmt->bindValue(':userID', $userID, SQLITE3_INTEGER);
-
         $result = $stmt->execute();
 
         if (!$result) {

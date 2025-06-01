@@ -44,10 +44,11 @@ function getPost($postID)
     $result = $stmt->execute();
     $row = $result->fetchArray(SQLITE3_ASSOC);
     $db->close();
-    return $row ? true : false;
+    return $row ?: false;
 }
 
-function getComments($postID){
+function getComments($postID)
+{
     $db = new SQLITE3('db/database.db');
     $stmt = $db->prepare("SELECT comment.commentText, user.username, post.postID
     FROM comment
@@ -55,7 +56,13 @@ function getComments($postID){
     WHERE postID = :postID");
     $stmt->bindValue(":postID", $postID, SQLITE3_INTEGER);
     $result = $stmt->execute();
-    $row = $result->fetchArray(SQLITE3_ASSOC);
+
+    $comments = [];
+
+    while ($row = $result->fetchArray(SQLITE3_ASSOC)){
+        $comments[] = $row;
+    }
     $db->close();
-    return $row ? true : false;
+    
+    return $comments;
 }

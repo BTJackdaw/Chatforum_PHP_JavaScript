@@ -21,6 +21,8 @@ if (isset($_SESSION['userID'])) {
             // Loopar igenom varje post och skriver ut dem
             while ($row = $results->fetchArray(SQLITE3_ASSOC)) {
 
+                $postID = $row['postID'];
+
                 // Echoes out the caption and text of the post + the username of the author.
                 echo "<div class='post-container'>";
                 echo "<h2 class='caption'>" . htmlspecialchars($row['caption']) . "</h2>";
@@ -41,11 +43,13 @@ if (isset($_SESSION['userID'])) {
         <div class="post">
             <?php
             // Hämtar de 2 senaste inläggen från databasen (sorteras i fallande ordning efter PostID)
-            $results = $db->query("SELECT post.caption, post.postText, user.username FROM post 
+            $results = $db->query("SELECT post.postID, post.caption, post.postText, user.username FROM post 
         JOIN user ON post.userID = user.userID ORDER BY post.postID DESC");
 
             // Loopar igenom varje post och skriver ut dem
             while ($row = $results->fetchArray(SQLITE3_ASSOC)) {
+
+                $postID = $row['postID'];
 
                 // Echoes out the caption and text of the post + the username of the author.
                 echo "<div class='post-container'>";

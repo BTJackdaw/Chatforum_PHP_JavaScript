@@ -33,7 +33,6 @@ if(isset($_POST['submit'])){ // Checks if we have a POST method called submit (a
     session_start();
     $_SESSION["userID"] = $existingUser['userID'];
     $_SESSION["username"] = $existingUser['username'];
-    $_SESSION["accessRole"] = $existingUser['accessRole'];
    
     header("Location: index.php");
 
