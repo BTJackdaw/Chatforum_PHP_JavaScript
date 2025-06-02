@@ -8,7 +8,7 @@ function validateLoginInputs() {
    let validEmail = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
    let validUsername = /^(?=.*[A-Z]).{6,20}$/;
 
-   let formMsg = document.querySelector('.form-message');
+   let formMsg = document.querySelector('#form-message');
    formMsg.innerHTML = ""; // Clear previous error messages!
 
    var validationError = false;
@@ -42,7 +42,7 @@ function validateRegInputs() {
    let validPassword = /^(?=.*\d).{7,}$/;
    let validUsername = /^(?=.*[A-Z]).{6,20}$/;
 
-   let formMsg = document.querySelector('.form-message');
+   let formMsg = document.querySelector('#form-message');
    formMsg.innerHTML = ""; // Clear previous error messages!
 
    var validationError = false;
@@ -79,7 +79,7 @@ function validatePostInputs() {
    let caption = document.forms["post-form"]["caption"].value;
    let postText = document.forms["post-form"]["postText"].value;
 
-   let formMsg = document.querySelector('.form-message');
+   let formMsg = document.querySelector('#form-message');
    formMsg.innerHTML = ""; // Clear previous error messages!
 
    let validationError = false;
@@ -121,7 +121,7 @@ function validatePostInputs() {
 function validateCommentInputs() {
    let commentText = document.forms["comment-form"]["commentText"].value;
 
-   let formMsg = document.querySelector('.form-message');
+   let formMsg = document.querySelector('#form-message');
    formMsg.innerHTML = ""; // Clear previous error messages!
 
    let validationError = false;
