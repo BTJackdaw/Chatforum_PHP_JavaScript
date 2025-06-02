@@ -18,10 +18,11 @@ Mapp: js
 Innehåller JavaScript validering.
 
 Mapp: views
-Här ligger alla mina php filer som är mer html baserade.
+* Här ligger alla mina php filer som är mer html baserade.
+* _namn.php: är filer som visas i view.
+* createComment.php, commentSection.php och createPost.php: visas endast om användaren är inloggad, 
+  därav är de inte inkluderade i _conventionen.
 
 Utanför mapparna:
-layout.php laddar alltid header, en specifik view och en footer. View-inladdningens filer är alla filer som heter
-login.php, posts.php som inte har något extra till namnet.
-
-Om namnet innehåller _process är det php-validering (dvs. serverside validering).
+* layout.php laddar alltid header, en view (filer med _ i mappen view) och en footer.
+* Om namnet innehåller _process är det php-validering (dvs. serverside validering).

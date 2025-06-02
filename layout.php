@@ -13,9 +13,9 @@
 </head>
 <body>
     <?php
-    include("views/header.php");
+    include("views/_header.php");
     include($view);
-    include("views/footer.php");
+    include("views/_footer.php");
     ?>
 </body>
 </html>

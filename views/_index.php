@@ -5,9 +5,23 @@ $db = new SQLite3('db/database.db');
 ?>
 
 <section class="welcome-section">
-    <img class="img1" src="images/clarinet.png">
-    <h1 class='indexHeadings'>Welcome to Clarinect</h1>
-    <img class="img2" src="images/clarinet.png">
+<div class="welcome-row">
+    <img class="img1" src="images/music-notes.png">
+
+    <div class="welcome-banner">
+        <h1>Welcome to Clarinect</h1>
+    </div>
+
+    <img class="img2" src="images/music-notes.png">
+</div>
+
+
+    <div class="boxWithText">
+        <p>
+            This website is a place to connect over music and all it's neighbouring subjects! Feel free to explore these latests posts
+            below or see the rest or even publish your own post in 'All Posts'. Remember to login to see comments and make create posts!
+        </p>
+    </div>
 </section>
 
 <?php
