@@ -5,6 +5,7 @@ session_start();
 $db = new SQLite3('db/database.db');
 $postID = $_GET['postID'] ?? null;
 include('isUsedInDB.php');
+include('createComment.php');
 
 
 if ($postID) {
@@ -15,9 +16,9 @@ if ($postID) {
     echo "<p class='postText'>" . ($postData['postText']) . "</p>";
     echo "<p class='usernamePlacement'>" . 'Posted by: ' . ($postData['username']) . "</p>";
     echo "<button class='comment-btn'onclick=\"document.getElementById('commentForm').style.display='block'\">Comment here!</button>";
+    echo "</div>";
+    echo "</div>";
     include('commentSection.php');
-    echo "</div>";
-    echo "</div>";
 }
 $db->close();
 

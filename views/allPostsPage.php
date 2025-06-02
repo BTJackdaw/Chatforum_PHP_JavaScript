@@ -2,29 +2,32 @@
 // This file is the view aspect of the Posts page.
 $db = new SQLite3('db/database.db');
 
+// If a session is in place with a userID, include the create post form.
 if (isset($_SESSION['userID'])) {
     include('createPost.php');
 }
+
+// Fetches all posts from the database, where the latest post will be shown first due to DESC.
+$results = $db->query("SELECT post.postID, post.caption, post.postText, user.username 
+    FROM post 
+    JOIN user ON post.userID = user.userID
+    ORDER BY post.postID DESC");
 ?>
 
+
 <?php if (isset($_SESSION['userID'])): ?>
+    <!-- Container for the posts, so that they don't float around randomly -->
     <section class="allPostList-container">
         <h1 class="fancyHeading">All posts</h1>
-
         <div class="post">
             <?php
-            // Fetches all posts from the database, where the latest post will be shown first due to DESC.
-            $results = $db->query("SELECT post.postID, post.caption, post.postText, user.username 
-            FROM post 
-            JOIN user ON post.userID = user.userID
-            ORDER BY post.postID DESC");
 
-            // Loopar igenom varje post och skriver ut dem
+            // Loops through each post and displays them. + a button that directs them to that specific posts page, with their commentsection.
             while ($row = $results->fetchArray(SQLITE3_ASSOC)) {
 
                 $postID = $row['postID'];
 
-                // Echoes out the caption and text of the post + the username of the author.
+                // Echoes out the caption and text of the post,the username of the author + a button.
                 echo "<div class='post-container'>";
                 echo "<h2 class='caption'>" . htmlspecialchars($row['caption']) . "</h2>";
                 echo "<p class='postText'>" . htmlspecialchars($row['postText']) . "</p>";
@@ -37,22 +40,18 @@ if (isset($_SESSION['userID'])) {
     </section>
 
 <?php else: ?>
+    <!-- Containers for the posts, so that they don't float around randomly -->
     <section class="allPostList-container">
         <h1 class="fancyHeading">All posts</h1>
-
-        <!-- Container för recensionerna -->
         <div class="post">
             <?php
-            // Hämtar de 2 senaste inläggen från databasen (sorteras i fallande ordning efter PostID)
-            $results = $db->query("SELECT post.postID, post.caption, post.postText, user.username FROM post 
-        JOIN user ON post.userID = user.userID ORDER BY post.postID DESC");
-
-            // Loopar igenom varje post och skriver ut dem
+            
+            // Loops through each post and displays them. + a button alterts user to sign in, if they want to see more.
             while ($row = $results->fetchArray(SQLITE3_ASSOC)) {
 
                 $postID = $row['postID'];
 
-                // Echoes out the caption and text of the post + the username of the author.
+                // Echoes out the caption and text of the post, the username of the author + a button.
                 echo "<div class='post-container'>";
                 echo "<h2 class='caption'>" . ($row['caption']) . "</h2>";
                 echo "<p class='postText'>" . ($row['postText']) . "</p>";

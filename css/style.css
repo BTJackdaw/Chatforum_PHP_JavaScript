@@ -6,9 +6,12 @@
     box-sizing: border-box;
 }
 
-/* Custom property aka. shortcuts to a specific color */
+/* Custom property aka. my shortcuts to a specific color */
 :root {
     --pink-color: #fe00a5c0;
+    --darker-pink-color: #fe00a590;
+    --red-color: #fb33189e;
+    --darkest-pink-color: #76024e90;
     --orange-color: #dd8117;
     --light-orange-color: #f1af64;
     --dark-orange-color: #e88718;
@@ -130,31 +133,32 @@ nav ul li a:hover {
     color: white;
     font-size: inherit;
     cursor: pointer;
-    padding: 10px;
+    padding: 6px;
 }
 
 .dropContent {
     display: none;
     position: absolute;
-    background-color: white;
+    background-color: var(--darker-pink-color);
     min-width: 160px;
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
     z-index: 1;
     top: 100%;
     right: 0;
-    border-radius: 6px;
+    border-radius: 8px;
     overflow: hidden;
 }
 
 .dropContent a {
-    color: black;
-    padding: 12px 16px;
+    color: white;
+    padding: 10px 16px;
     display: block;
     text-decoration: none;
+    font-size: 2rem;
 }
 
 .dropContent a:hover {
-    background-color: #f1f1f1;
+    background-color: var(--darkest-pink-color);
 }
 
 /* Show dropdown on hover */
@@ -179,12 +183,18 @@ footer {
 
 
 /* INDEX PAGE */
+
+.welcome-section {
+    justify-content: center;
+}
+
 .indexHeadings {
     background-image: linear-gradient(to right,
-            #fe00a590 0%,
-            #fb33189e 50%,
-            #fe00a590 100%);
+            var(--darker-pink-color) 0%,
+            var(--red-color) 50%,
+            var(--darker-pink-color) 100%);
     font-size: 2.5rem;
+    text-align: center;
     padding: 40px;
     margin-top: 80px;
     margin-bottom: 40px;
@@ -201,9 +211,9 @@ footer {
     text-align: center;
     color: white;
     background-image: linear-gradient(to right,
-            #fe00a590 0%,
-            #fb33189e 50%,
-            #fe00a590 100%);
+            var(--darker-pink-color) 0%,
+            var(--red-color) 50%,
+            var(--darker-pink-color) 100%);
     font-size: 2.5rem;
     padding: 40px;
     width: 80%;
@@ -269,10 +279,6 @@ footer {
     height: 200px;
 }
 
-.uploadPic-btn {
-    padding: 2px;
-}
-
 .post-btn {
     padding: 15px;
     width: 20%;
@@ -315,7 +321,7 @@ footer {
     color: #333;
     width: 80%;
     margin: 20px auto;
-    padding: 40px;
+    padding: 50px;
     background-color: white;
     border-radius: 10px;
     text-align: left;
@@ -336,16 +342,36 @@ footer {
 .postText {
     margin-top: 20px;
     border-radius: 10px;
+    width: 100%;
     padding: 20px;
     background-color: rgba(249, 209, 209, 0.669);
 }
 
 .usernamePlacement {
-    margin-top: 10px;
+    margin-top: 20px;
     font-size: 1.5rem;
     height: 40px;
     color: purple;
     width: 40%;
+}
+
+.readMore-btn {
+    padding: 15px;
+    background: var(--red-color);
+    width: 10%;
+    border-radius: 50px;
+    border: none;
+    cursor: pointer;
+    font-size: 18px;
+    color: #fff;
+    font-weight: 500;
+    margin-top: 20px;
+    margin-bottom: 20px;
+    transition: 0, 5 s;
+}
+
+.readMore-btn:hover {
+    background: var(--darkest-pink-color);
 }
 
 .singularPost-container {
@@ -355,29 +381,44 @@ footer {
 /* CREATE COMMENT */
 
 .formComment-container {
- background-color: blue;
- padding: 40px;   
+    background-color: blue;
+    padding: 40px;
+    max-width: 40%;
+    border-radius: 10px;
 }
 
 .comment-post {
-    background-color: green;
+    background-color: white;
     padding: 30px;
+    width: 100%;
+    border-radius: 10px;
+    box-shadow: var(--shadow-color);
 }
 
 .commentHeading {
-    background-color: purple;
-    padding: 10px;
-}
-
-.comment-post textarea{
-    padding: 20px;
+    background-color: var(--darker-pink-color);
+    background-image: linear-gradient(to right,
+        var(--darker-pink-color) 0%,
+        var(--red-color) 50%,
+        var(--darker-pink-color) 100%);
     color: white;
-    font-size: 20px;
+    padding: 10px;
+    width: 30%;
+    border-radius: 10px;
+    box-shadow: var(--shadow-color);
 }
 
-.comment-post label {
+.comment-post textarea {
+    padding: 20px;
+    color: black;
     font-size: 20px;
-    font-weight: bold;
+    width: 100%;
+    border-radius: 10px;
+    height: 100px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    background: #f3bc0727;
+    border: none;
 }
 
 .comment-btn {
@@ -417,9 +458,9 @@ footer {
 
 .info-container h1 {
     background-image: linear-gradient(to right,
-            #fe00a590 0%,
-            #fb33189e 50%,
-            #fe00a590 100%);
+            var(--darker-pink-color) 0%,
+            var(--red-color) 50%,
+            var(--darker-pink-color) 100%);
     font-size: 2.5rem;
     padding: 40px;
     margin-top: 80px;

@@ -53,7 +53,7 @@ function validateRegInputs() {
    }
 
    if (!validEmail.test(email)) {
-      formMsg.innerHTML = "Fill in all fields!";
+      formMsg.innerHTML = "Fill in an email!";
       validationError = false;
       return validationError;
    }
@@ -127,7 +127,7 @@ function validateCommentInputs(){
    }
 
    if (commentText.length > 500) {
-      formMsg.innerHTML = "The textfield cannot be longer than 1000 characters!";
+      formMsg.innerHTML = "The textfield cannot be longer than 500 characters!";
       validationError = true;
       return validationError;
    }

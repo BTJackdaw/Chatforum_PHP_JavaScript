@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title> Clarinect - Register</title>
-    <link rel="stylesheet" href="../css/login-register-style.css">
+</head>
 
 <section class="form-container">
     <div class="form-box" id="register-form">

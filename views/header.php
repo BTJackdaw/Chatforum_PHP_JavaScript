@@ -10,12 +10,14 @@
     </div>
   </div>
 
+<!-- This creates the navbar for the header -->
   <nav>
     <ul class="dropMenu-list">
       <li><a href="index.php">Home</a></li>
-      <li><a href="posts.php">All Posts</a></li>
+      <li><a href="allPosts.php">All Posts</a></li>
       <li><a href="about.php">About Us</a></li>
 
+<!-- If a session is in place and has an userID, show the username instead of Login, and have a dropbox where log out is shown -->
       <?php if (isset($_SESSION["userID"])): ?>
         <li class="dropdown-menu">
           <a href="javascript:void(0)" class="dropbtn"><?= $_SESSION['username'] ?></a>

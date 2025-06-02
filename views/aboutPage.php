@@ -5,12 +5,12 @@
     <div class="creator-info">
         <h2>Who are the creators?</h2>
         <p class="text-box">
-            Hi, I'm Klara the creator of this webiste! 
+            Hi, I'm Klara the creator of this website! 
             <br>
-            I'm studying for a bachelours degree in information systems at Uppsala University. This website is a prototype
+            I'm studying for a bachelor's degree in information systems at Uppsala University. This website is a prototype
             for one of the courses I attend. It's an interesting subject, and it feels pretty important for my future worklife. If you have any opinions or tips
-            to continue to develope this website, feel free to contact me (look for the @ at the end of the page). If you wonder what the name Clarinect comes from... it's an old
-            nickname a friend used to give me that I hated, she used to call me "Klarinett" like the music instrument (clarinet). So why not turn the horrible nickname, into something great instead?
+            to continue to develop this website, feel free to contact me (look for the @ at the end of the page). If you wonder what the name Clarinect comes from... it's an old
+            nickname a friend used to give me that I hated, she used to call me "Klarinett" like the music instrument (clarinet). So, I decided to turn that horrible nickname into something great.
         </p>
     </div>
 
