@@ -17,9 +17,9 @@ if ($postID) {
     echo "<p class='usernamePlacement'>" . 'Posted by: ' . ($postData['username']) . "</p>";
     echo "<button class='comment-btn'onclick=\"document.getElementById('commentForm').style.display='block'\">Comment here!</button>";
     echo "</div>";
-    echo "</div>";
     include('commentSection.php');
+    $db->close();
+} else {
+    echo "The post is not found!";
+    exit();
 }
-$db->close();
-
-?>

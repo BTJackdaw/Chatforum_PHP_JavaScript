@@ -112,7 +112,6 @@ function validatePostInputs() {
 }
 
 function validateCommentInputs(){
-      console.log("Formulär skickas?");
    let commentText = document.forms["comment-form"]["commentText"].value;
 
    let formMsg = document.querySelector('.form-message');

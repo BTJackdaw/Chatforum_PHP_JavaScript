@@ -440,6 +440,26 @@ footer {
 }
 
 /* COMMENT SECTION */
+.comment-section{
+    padding: 40px;
+    background: blue;
+}
+
+.comment-section h3 {
+    background-color: purple;
+    padding: 20px;
+}
+
+.comment-section p {
+    background-color: yellow;
+    padding: 10px;
+}
+
+.comment {
+    background-color: red;
+    padding: 10px;
+    color: black;
+}
 
 /*ABOUT US*/
 .aboutUs-container {

@@ -48,22 +48,28 @@ function getPost($postID)
     return $row ?: false;
 }
 
-function getComments($postID)
-{
+function getComments($postID) {
     $db = new SQLITE3('db/database.db');
-    $stmt = $db->prepare("SELECT comment.commentText, user.username, post.postID
-    FROM comment
-    JOIN user ON comment.userID = user.userID
-    WHERE postID = :postID");
-    $stmt->bindValue(":postID", $postID, SQLITE3_INTEGER);
+
+    $stmt = $db->prepare("SELECT comment.commentText, user.username 
+        FROM comment 
+        JOIN user ON comment.userID = user.userID 
+        WHERE comment.postID = :postID 
+        ORDER BY comment.commentID DESC");
+
+    $stmt->bindValue(':postID', $postID, SQLITE3_INTEGER);
     $result = $stmt->execute();
 
-    $comments = [];
+    if (!$result) {
+        die("SQL failed: " . $db->lastErrorMsg());
+    }
 
-    while ($row = $result->fetchArray(SQLITE3_ASSOC)){
+    $comments = [];
+    while ($row = $result->fetchArray(SQLITE3_ASSOC)) {
         $comments[] = $row;
     }
+
     $db->close();
-    
     return $comments;
 }
+

@@ -39,7 +39,7 @@ if (isset($_POST['submit'])) {    // Checks if we have a POST method called subm
             exit();
         }
         $db->close();
-        header("location: singularPost.php");
+        header("location: singularPost.php?postID=" . urlencode($postID));
     }
 } else {
     echo "Post method failed!";
