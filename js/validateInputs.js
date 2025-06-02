@@ -5,6 +5,7 @@ function validateLoginInputs() {
    let password = document.forms["login-form"]["password"].value;
 
    let validPassword = /^(?=.*\d).{7,}$/;
+   let validEmail = /^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,4}$/;
    let validUsername = /^(?=.*[A-Z]).{6,20}$/;
 
    let formMsg = document.querySelector('.form-message');
@@ -15,6 +16,12 @@ function validateLoginInputs() {
    if (!validUsername.test(username)) {
       formMsg.innerHTML = "Username needs to contain at least 6 characters and at most 20 characters!";
       validationError = true;
+   }
+
+   if (!validEmail.test(email)) {
+      formMsg.innerHTML = "Fill in an email!";
+      validationError = false;
+      return validationError;
    }
 
    if (!validPassword.test(password)) {
@@ -111,7 +118,7 @@ function validatePostInputs() {
 
 }
 
-function validateCommentInputs(){
+function validateCommentInputs() {
    let commentText = document.forms["comment-form"]["commentText"].value;
 
    let formMsg = document.querySelector('.form-message');
