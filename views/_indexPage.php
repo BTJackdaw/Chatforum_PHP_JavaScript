@@ -5,7 +5,9 @@ $db = new SQLite3('db/database.db');
 ?>
 
 <section class="welcome-section">
+    <img class="img1" src="images/clarinet.png">
     <h1 class='indexHeadings'>Welcome to Clarinect</h1>
+    <img class="img2" src="images/clarinet.png">
 </section>
 
 <?php

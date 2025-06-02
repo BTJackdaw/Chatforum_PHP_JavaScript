@@ -12,9 +12,9 @@ if ($postID) {
     $postData = getPost($postID);
     echo "<div class='singularPost-container'>";
     echo "<div class='post-container'>";
-    echo "<h2 class='caption'>" . ($postData['caption']) . "</h2>";
-    echo "<p class='postText'>" . ($postData['postText']) . "</p>";
-    echo "<p class='usernamePlacement'>" . 'Posted by: ' . ($postData['username']) . "</p>";
+    echo "<h2 class='caption'>" . htmlspecialchars($postData['caption']) . "</h2>";
+    echo "<p class='postText'>" . htmlspecialchars($postData['postText']) . "</p>";
+    echo "<p class='usernamePlacement'>" . 'Posted by: ' . htmlspecialchars($postData['username']) . "</p>";
     echo "<button class='comment-btn'onclick=\"document.getElementById('commentForm').style.display='block'\">Comment here!</button>";
     echo "</div>";
     include('commentSection.php');

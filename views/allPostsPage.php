@@ -53,9 +53,9 @@ $results = $db->query("SELECT post.postID, post.caption, post.postText, user.use
 
                 // Echoes out the caption and text of the post, the username of the author + a button.
                 echo "<div class='post-container'>";
-                echo "<h2 class='caption'>" . ($row['caption']) . "</h2>";
-                echo "<p class='postText'>" . ($row['postText']) . "</p>";
-                echo "<p class='usernamePlacement'>" . 'Posted by: ' . ($row['username']) . "</p>";
+                echo "<h2 class='caption'>" . htmlspecialchars($row['caption']) . "</h2>";
+                echo "<p class='postText'>" . htmlspecialchars($row['postText']) . "</p>";
+                echo "<p class='usernamePlacement'>" . 'Posted by: ' . htmlspecialchars($row['username']) . "</p>";
                 echo "<button class='readMore-btn' onclick='alert(\"You must be logged in to see comments!\")'>Read more...</button>";
                 echo "</div>";
             }
