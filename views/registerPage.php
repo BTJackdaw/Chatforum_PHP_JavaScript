@@ -1,3 +1,4 @@
+<!-- This file is the view aspect of the registration page/form -->
 <!DOCTYPE html>
 <html lang="en">
 <head>

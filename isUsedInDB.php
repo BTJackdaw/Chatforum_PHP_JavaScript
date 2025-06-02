@@ -1,4 +1,5 @@
 <?php
+// This file only includes functions that collect data from the database.
 
 function getUser($username)
 {

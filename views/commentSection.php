@@ -1,4 +1,6 @@
 <?php
+// This file is the view aspect of the commentsection.
+
 $db = new SQLite3('db/database.db');
 include('isUsedInDB.php');
 

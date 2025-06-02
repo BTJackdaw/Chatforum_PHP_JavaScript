@@ -1,4 +1,6 @@
 <?php
+// This file is the view aspect of the index-page/homepage.
+
 $db = new SQLite3('db/database.db');
 ?>
 
@@ -28,7 +30,7 @@ $db = new SQLite3('db/database.db');
                 echo "<h2 class='caption'>" . htmlspecialchars($row['caption']) . "</h2>";
                 echo "<p class='postText'>" . htmlspecialchars($row['postText']) . "</p>";
                 echo "<p class='usernamePlacement'>" . 'Posted by: ' . htmlspecialchars($row['username']) . "</p>";
-                echo "<a href='singularPost.php?postID=$postID'><button class='readMore-btn'>Read More...</button></a>";
+                echo "<a href='singularPost.php?postID=$postID'><button class='comment-btn'>Read More...</button></a>";
                 echo "</div>";
             }
             ?>

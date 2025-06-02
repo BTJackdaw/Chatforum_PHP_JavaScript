@@ -1,3 +1,4 @@
+<!-- This is the view aspect of the login page/form -->
 <!DOCTYPE html>
 <html lang="en">
 <head>

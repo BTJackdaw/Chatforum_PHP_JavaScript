@@ -1,3 +1,4 @@
+<!-- This file is the form for creating a comment -->
 <div class="formComment-container" id="commentForm" style="display:none;">
     <div class="comment-post">
         <h2 class="commentHeading">Write your comment</h2>

@@ -394,6 +394,10 @@ footer {
     transition: 0, 5 s;
 }
 
+.comment-btn:hover {
+    background: var(--orange-color);
+}
+
 /* COMMENT SECTION */
 
 /*ABOUT US*/

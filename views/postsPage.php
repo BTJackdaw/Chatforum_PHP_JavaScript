@@ -1,4 +1,5 @@
 <?php
+// This file is the view aspect of the Posts page.
 $db = new SQLite3('db/database.db');
 
 if (isset($_SESSION['userID'])) {

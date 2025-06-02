@@ -1,3 +1,4 @@
+<!-- This file is the layout of the website, it gives a title, a specific view, what css to use, a jQuery library-->
 <?php session_start(); ?>
 
 <!DOCTYPE html>

@@ -1,3 +1,4 @@
+<!-- This file is the form for creating a new post -->
 <div class="formPost-container">
     <h2 class="fancyHeading">Make your own post</h2>
     <div class="form-post">

@@ -1,3 +1,5 @@
+/* This file is used to collect allt the different JavaScript validation for all form inputs. (Part of the client-side validation) */
+
 function validateLoginInputs() {
    let username = document.forms["login-form"]["username"].value;
    let password = document.forms["login-form"]["password"].value;

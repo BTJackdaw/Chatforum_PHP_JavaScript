@@ -1,3 +1,4 @@
+<!-- This is the included header in the layout -->
 <header>
   <div class="logo">
     <div class="img-card">
@@ -12,7 +13,7 @@
   <nav>
     <ul class="dropMenu-list">
       <li><a href="index.php">Home</a></li>
-      <li><a href="posts.php">Posts</a></li>
+      <li><a href="posts.php">All Posts</a></li>
       <li><a href="about.php">About Us</a></li>
 
       <?php if (isset($_SESSION["userID"])): ?>

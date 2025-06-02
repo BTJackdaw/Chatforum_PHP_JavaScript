@@ -1,4 +1,5 @@
 <?php
+// This file is the view aspect of the a specific post, which will include the creation of a comment and comment section.
 session_start();
 
 $db = new SQLite3('db/database.db');
@@ -13,7 +14,7 @@ if ($postID) {
     echo "<h2 class='caption'>" . ($postData['caption']) . "</h2>";
     echo "<p class='postText'>" . ($postData['postText']) . "</p>";
     echo "<p class='usernamePlacement'>" . 'Posted by: ' . ($postData['username']) . "</p>";
-    echo "<button onclick=\"document.getElementById('commentForm').style.display='block'\">Comment here!</button>";
+    echo "<button class='comment-btn'onclick=\"document.getElementById('commentForm').style.display='block'\">Comment here!</button>";
     include('commentSection.php');
     echo "</div>";
     echo "</div>";

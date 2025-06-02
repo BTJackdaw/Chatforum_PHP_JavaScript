@@ -1,3 +1,4 @@
+<!-- This file is the view aspect of the About Us page. -->
 <section class="aboutUs-container">
 <div class="info-container">
     <h1>About us</h1>
