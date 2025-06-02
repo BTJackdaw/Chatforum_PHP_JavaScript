@@ -2,7 +2,7 @@
 <div class="formComment-container" id="commentForm" style="display:none;">
     <div class="comment-post">
         <h2 class="commentHeading">Write your comment</h2>
-        <form name="comment-form" action="postComment_process.php" onsubmit="return validateCommentInputs()" method="post">
+        <form name="comment-form" action="createComment_process.php" onsubmit="return validateCommentInputs()" method="post">
             <textarea id="comment-text" name="commentText" placeholder="Write here..." maxlength="500" required></textarea>
             <br>
             <input type="hidden" name="postID" value="<?php echo htmlspecialchars($postID); ?>">

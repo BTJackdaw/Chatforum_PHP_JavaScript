@@ -1,6 +1,6 @@
 <?php
 //This file is the server side validation (php-validation) for the login form.
-require_once('isUsedInDB.php');
+require_once('getFromDB.php');
 
 if(isset($_POST['submit'])){ // Checks if we have a POST method called submit (and if we clicked it).
     $username = $_POST['username']; // The variabels here are from the JavaScript tags, aka. the variables that copies the values of the inputs in login-form.
