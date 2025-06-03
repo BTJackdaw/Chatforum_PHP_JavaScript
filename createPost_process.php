@@ -1,12 +1,15 @@
+<!-- This file is the server side validation (php-validation) for the post form. -->
+
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script> <!-- jQuery library -->
+
 <?php
-//This file is the server side validation (php-validation) for the post form.
+// Starts session so that session-variables are available.
 session_start();
 
+// If the user has sent/submitted the comment-form assign variable the values of the post-method (user inputs in post-form) and session-variables.
 if (isset($_POST['submit'])) {    // Checks if we have a POST method called submit (and if we clicked it).
-    $caption = $_POST['caption'];  // The variabels here are from the JavaScript tags, aka. the variables that copies the values of the inputs in register-form.
+    $caption = $_POST['caption'];  
     $postText = $_POST['postText'];
-
     $userID = $_SESSION['userID'];
     $username = $_SESSION['username'];
 
@@ -15,22 +18,25 @@ if (isset($_POST['submit'])) {    // Checks if we have a POST method called subm
     $errorTooLongCap = false;
     $errorTooLongPost = false;
 
-    // caption and postText validation
+    // If the caption or postText is empty return error= true.
     if (empty($caption) || empty($postText)) {
         echo "<span class='form-error'> Fill in all fields!</span>";
         $errorEmpty = true;
     }
 
+    // If the user input for the caption is larger than 150 characters echo... and return the $errorTooLongCap to be true, since we have that error.
     if (strlen($caption) > 150) {
         echo "<span class='form-error'> Caption too long! Max 150 characters.</span>";
         $errorTooLongCap = true;
     }
 
+    // If the user input for the postText is larger than 1000 characters echo... and return the $errorTooLongPost to be true, since we have that error.
     if (strlen($postText) > 1000) {
         echo "<span class='form-error'> Post too long! Max 1000 characters.</span>";
         $errorTooLongPost = true;
     }
 
+    // If the user input cleared all validations, store the post in the database.
     if ((!$errorEmpty && !$errorTooLongCap && !$errorTooLongPost)) {
         $db = new SQLite3('db/database.db');
 
@@ -54,13 +60,14 @@ if (isset($_POST['submit'])) {    // Checks if we have a POST method called subm
 }
 ?>
 
+<!-- A local function that waits for the page to load completely, so that jquery will work -->
 <script>
+    $(document).ready(function() {
     $("#post-caption, #post-text").removeClass("input-error");
 
     var errorEmpty = "<?php echo $errorEmpty; ?>";
     var errorTooLongCap = "<?php echo $errorTooLongCap; ?>";
     var errorTooLongPost = "<?php echo $errorTooLongPost; ?>";
-
 
     // adds the class input-error to caption and postText
     if (errorEmpty == true) {
@@ -74,4 +81,5 @@ if (isset($_POST['submit'])) {    // Checks if we have a POST method called subm
     if (errorTooLongPost == true) {
         $("#post-text").addClass("input-error");
     }
+    });
 </script>
