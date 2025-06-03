@@ -9,12 +9,12 @@
 
             <div class="post-content">
                 <label for="post-caption">Caption</label>
-                <input id="post-caption" type="text" name="caption" placeholder="Write the caption here..." maxlength="150" required>
+                <input id="post-caption" type="text" name="caption" placeholder="Write the caption here..." required>
             </div>
 
             <div class="post-content">
                 <label for="post-text">Text</label>
-                <textarea id="post-text" name="postText" placeholder="Write the rest here..." maxlength="1000" required></textarea>
+                <textarea id="post-text" name="postText" placeholder="Write the rest here..." required></textarea>
             </div>
 
             <button class="post-btn" type="submit" name="submit">Publish</button>

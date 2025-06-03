@@ -12,7 +12,7 @@ $comments = getComments($postID); // Fetches comments that are connected to posI
     <div class="comment-section">
 
         <?php if (empty($comments)): ?>
-            <p>No comments yet... Be the first to comment!</p> <!-- If the postID haven't got any comments display this -->
+            <p class="no-comment">No comments yet... Be the first to comment!</p> <!-- If the postID haven't got any comments display this -->
         <?php else: ?>
             <?php foreach ($comments as $index => $comment): ?> <!-- If the postID have comments, display every other comment to the left or right.-->
                 <?php $sideClass = ($index % 2 === 0) ? 'left-comment' : 'right-comment'; ?> <!-- all the even placements in the comments array will display to the left, the odd to the right -->

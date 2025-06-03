@@ -16,7 +16,7 @@ if ($postID) {
     echo "<h2 class='caption'>" . htmlspecialchars($postData['caption']) . "</h2>";
     echo "<p class='postText'>" . htmlspecialchars($postData['postText']) . "</p>";
     echo "<p class='usernamePlacement'>" . 'Posted by: ' . htmlspecialchars($postData['username']) . "</p>";
-    echo "<button class='comment-btn'onclick=\"document.getElementById('commentForm').style.display='block'\">Comment here!</button>";
+    echo "<button class='comment-btn'onclick=\"document.getElementById('comment-form').style.display='block'\">Comment here!</button>";
     echo "</div>";
 
     include('createComment.php'); // Where we get the creating comment form from. (Will only show when btn is clicked)

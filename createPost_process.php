@@ -1,3 +1,4 @@
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script> <!-- jQuery library -->
 <?php
 //This file is the server side validation (php-validation) for the post form.
 session_start();
