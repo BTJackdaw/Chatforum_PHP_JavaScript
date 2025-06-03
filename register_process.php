@@ -49,7 +49,7 @@ if (isset($_POST['submit'])) {    // Checks if we have a POST method called subm
     }
 
 
-// If no errors has occured...
+    // If no errors has occured...
     if ((!$errorEmpty && !$errorEmail && !$errorRepeat && !$errorUsernameUsed && !$errorEmailUsed)) {
 
         // I have seen two different versions of salt and hash, that you should make a manually provide a salt, and separately store it in the database, and the other
@@ -70,7 +70,7 @@ if (isset($_POST['submit'])) {    // Checks if we have a POST method called subm
         $stmt->bindValue(':email', $email, SQLITE3_TEXT);
         $stmt->bindValue(':password', $hashedPassword, SQLITE3_TEXT);
 
-        
+
         // Executes the SQL-request that has been prepared.
         $result = $stmt->execute();
 
@@ -105,34 +105,34 @@ if (isset($_POST['submit'])) {    // Checks if we have a POST method called subm
 <!-- A local function that waits for the page to load completely, so that jquery will work -->
 <script>
     $(document).ready(function() {
-    $("#register-username, #register-email, #register-password, #register-repPassword").removeClass("input-error");
+        $("#register-username, #register-email, #register-password, #register-repPassword").removeClass("input-error");
 
-    var errorEmpty = "<?php echo $errorEmpty; ?>"; /* Echoes the same error message as above if any inputfields are empty */
-    var errorEmail = "<?php echo $errorEmail; ?>"; /* Echoes the same error message as above if the email is in a incorrect format */
-    var errorRepeat = "<?php echo $errorRepeat; ?>"; /* Echoes the same error message as above if the password and repPassword isn't matching */
-    var errorUsernameUsed = "<?php echo $errorUsernameUsed; ?>";
-    var errorEmailUsed = "<?php echo $errorEmailUsed; ?>";
+        var errorEmpty = "<?php echo $errorEmpty; ?>"; /* Echoes the same error message as above if any inputfields are empty */
+        var errorEmail = "<?php echo $errorEmail; ?>"; /* Echoes the same error message as above if the email is in a incorrect format */
+        var errorRepeat = "<?php echo $errorRepeat; ?>"; /* Echoes the same error message as above if the password and repPassword isn't matching */
+        var errorUsernameUsed = "<?php echo $errorUsernameUsed; ?>";
+        var errorEmailUsed = "<?php echo $errorEmailUsed; ?>";
 
-    if (errorEmpty == true) {
-        $("#register-username, #register-email, #register-password, #register-repPassword").addClass("input-error"); /* If any inputfield is empty an error will popup */
-    }
-    if (errorEmail == true) {
-        /* If the email has an incorrect format an error will occur */
-        $("#register-email").addClass("input-error");
-    }
-    if (errorRepeat == true) {
-        /* If the passwords aren't matching an error will occur */
-        $("#register-password, #register-repPassword").addClass("input-error");
-    }
-    if (errorUsernameUsed) {
-        $("#register-username").addClass("input-error");
-    }
-    if (errorEmailUsed == true) {
-        $("#register-email").addClass("input-error");
-    }
-    if (errorEmpty == false && errorEmail == false && errorRepeat == false) {
-        /* If there is no errors occurs, empty the inputfields. */
-        $("#register-username, #register-email, #register-password, #register-repPassword").val("");
-    }
+        if (errorEmpty == true) {
+            $("#register-username, #register-email, #register-password, #register-repPassword").addClass("input-error"); /* If any inputfield is empty an error will popup */
+        }
+        if (errorEmail == true) {
+            /* If the email has an incorrect format an error will occur */
+            $("#register-email").addClass("input-error");
+        }
+        if (errorRepeat == true) {
+            /* If the passwords aren't matching an error will occur */
+            $("#register-password, #register-repPassword").addClass("input-error");
+        }
+        if (errorUsernameUsed) {
+            $("#register-username").addClass("input-error");
+        }
+        if (errorEmailUsed == true) {
+            $("#register-email").addClass("input-error");
+        }
+        if (errorEmpty == false && errorEmail == false && errorRepeat == false) {
+            /* If there is no errors occurs, empty the inputfields. */
+            $("#register-username, #register-email, #register-password, #register-repPassword").val("");
+        }
     });
 </script>

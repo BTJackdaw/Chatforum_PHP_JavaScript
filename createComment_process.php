@@ -47,7 +47,6 @@ if (isset($_POST['submit'])) {    // Checks if we have a POST method called subm
         $db->close(); //Otherwise close the database and return to singular Post where you'll be able to see the comment.
         header("location: singularPost.php?postID=" . urlencode($postID)); //we'll need to send the postID with the url, because the website won't remember the postID for you.
     }
-
 } else {
     echo "Post method failed!";
     var_dump($_POST);
@@ -60,7 +59,7 @@ if (isset($_POST['submit'])) {    // Checks if we have a POST method called subm
         $("#commentText").removeClass("input-error"); // Clears all potential error messages for earlier.
 
         // variables that makes sure the php gets translated into JavaScript.
-        var errorEmpty = "<?php echo $errorEmpty; ?>"; 
+        var errorEmpty = "<?php echo $errorEmpty; ?>";
         var errorTooLongCom = "<?php echo $errorTooLongCom; ?>";
 
         // If either one of the errors occur (they can't occur at the same time), add an input-error.

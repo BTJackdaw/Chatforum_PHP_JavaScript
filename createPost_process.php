@@ -8,7 +8,7 @@ session_start();
 
 // If the user has sent/submitted the comment-form assign variable the values of the post-method (user inputs in post-form) and session-variables.
 if (isset($_POST['submit'])) {    // Checks if we have a POST method called submit (and if we clicked it).
-    $caption = $_POST['caption'];  
+    $caption = $_POST['caption'];
     $postText = $_POST['postText'];
     $userID = $_SESSION['userID'];
     $username = $_SESSION['username'];
@@ -63,23 +63,23 @@ if (isset($_POST['submit'])) {    // Checks if we have a POST method called subm
 <!-- A local function that waits for the page to load completely, so that jquery will work -->
 <script>
     $(document).ready(function() {
-    $("#post-caption, #post-text").removeClass("input-error");
+        $("#post-caption, #post-text").removeClass("input-error");
 
-    var errorEmpty = "<?php echo $errorEmpty; ?>";
-    var errorTooLongCap = "<?php echo $errorTooLongCap; ?>";
-    var errorTooLongPost = "<?php echo $errorTooLongPost; ?>";
+        var errorEmpty = "<?php echo $errorEmpty; ?>";
+        var errorTooLongCap = "<?php echo $errorTooLongCap; ?>";
+        var errorTooLongPost = "<?php echo $errorTooLongPost; ?>";
 
-    // adds the class input-error to caption and postText
-    if (errorEmpty == true) {
-        $("#post-caption, #post-text").addClass("input-error");
-    }
+        // adds the class input-error to caption and postText
+        if (errorEmpty == true) {
+            $("#post-caption, #post-text").addClass("input-error");
+        }
 
-    if (errorTooLongCap == true) {
-        $("#post-caption").addClass("input-error");
-    }
+        if (errorTooLongCap == true) {
+            $("#post-caption").addClass("input-error");
+        }
 
-    if (errorTooLongPost == true) {
-        $("#post-text").addClass("input-error");
-    }
+        if (errorTooLongPost == true) {
+            $("#post-text").addClass("input-error");
+        }
     });
 </script>
