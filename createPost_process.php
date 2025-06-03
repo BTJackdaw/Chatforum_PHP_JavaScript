@@ -1,8 +1,6 @@
 <?php
 //This file is the server side validation (php-validation) for the post form.
 session_start();
-var_dump($_POST);
-var_dump($_SESSION);
 
 if (isset($_POST['submit'])) {    // Checks if we have a POST method called submit (and if we clicked it).
     $caption = $_POST['caption'];  // The variabels here are from the JavaScript tags, aka. the variables that copies the values of the inputs in register-form.
@@ -47,7 +45,7 @@ if (isset($_POST['submit'])) {    // Checks if we have a POST method called subm
             exit();
         }
         $db->close();
-        header("location: posts.php");
+        header("location: allPosts.php");
     }
 } else {
     echo "Post method failed!";

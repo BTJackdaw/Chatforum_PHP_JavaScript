@@ -1,21 +1,23 @@
+<!-- This file is the view aspect of the index-page/homepage. -->
 <?php
-// This file is the view aspect of the index-page/homepage.
 
+// Opens the database for requests...
 $db = new SQLite3('db/database.db');
 ?>
 
+<!-- A welcome banner -->
 <section class="welcome-section">
-<div class="welcome-row">
-    <img class="img1" src="images/music-notes.png">
+    <div class="welcome-row">
+        <img class="img1" src="images/music-notes.png">
 
-    <div class="welcome-banner">
-        <h1>Welcome to Clarinect</h1>
+        <div class="welcome-banner">
+            <h1>Welcome to Clarinect</h1>
+        </div>
+
+        <img class="img2" src="images/music-notes.png">
     </div>
 
-    <img class="img2" src="images/music-notes.png">
-</div>
-
-
+    <!-- A box with text inside welcome-banner -->
     <div class="boxWithText">
         <p>
             This website is a place to connect over music and all it's neighbouring subjects! Feel free to explore these latests posts
@@ -32,6 +34,7 @@ $results = $db->query("SELECT post.postID, post.caption, post.postText, user.use
             ORDER BY post.postID DESC LIMIT 3");
 ?>
 
+<!-- If the session has a userID, loop out 3 posts with a "Read More..." btn that directs the user to that specific post -->
 <?php if (isset($_SESSION['userID'])): ?>
     <section class="allPostList-container">
         <h1 class="fancyHeading">Latest posts</h1>
@@ -39,7 +42,7 @@ $results = $db->query("SELECT post.postID, post.caption, post.postText, user.use
         <div class="post">
             <?php
 
-            // Loopar igenom varje post och skriver ut dem
+            // Loops out 3 posts.
             while ($row = $results->fetchArray(SQLITE3_ASSOC)) {
 
                 $postID = $row['postID'];
@@ -56,6 +59,7 @@ $results = $db->query("SELECT post.postID, post.caption, post.postText, user.use
         </div>
     </section>
 
+    <!-- If the session does not have a userID, loop out 3 posts with a "Read More..." btn that alerts the user -->
 <?php else: ?>
     <section class="allPostList-container">
         <h1 class='indexHeadings'>Latest posts</h1>

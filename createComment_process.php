@@ -1,3 +1,5 @@
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script> <!-- jQuery library -->
+
 <?php
 //This file is the server side validation (php-validation) for the comment form.
 session_start();
@@ -16,7 +18,7 @@ if (isset($_POST['submit'])) {    // Checks if we have a POST method called subm
 
     // caption and postText validation
     if (empty($commentText)) {
-        echo "<span class='form-error'> Fill in in text-field!</span>";
+        echo "<span class='form-error'> Fill in in text fields!</span>";
         $errorEmpty = true;
     }
 

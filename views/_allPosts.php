@@ -1,5 +1,7 @@
+<!-- This file is the view aspect of the Posts page. -->
+
 <?php
-// This file is the view aspect of the Posts page.
+// Opens up the database for requests.
 $db = new SQLite3('db/database.db');
 
 // If a session is in place with a userID, include the create post form.
@@ -14,8 +16,9 @@ $results = $db->query("SELECT post.postID, post.caption, post.postText, user.use
     ORDER BY post.postID DESC");
 ?>
 
-
+<!-- This function loops out all posts with a "Read More..." btn if a user is logged in.  -->
 <?php if (isset($_SESSION['userID'])): ?>
+
     <!-- Container for the posts, so that they don't float around randomly -->
     <section class="allPostList-container">
         <h1 class="fancyHeading">All posts</h1>
@@ -39,13 +42,14 @@ $results = $db->query("SELECT post.postID, post.caption, post.postText, user.use
         </div>
     </section>
 
+    <!-- If the there is no session with a userID, all posts will get displayed, but with a button that alterts the user... -->
 <?php else: ?>
     <!-- Containers for the posts, so that they don't float around randomly -->
     <section class="allPostList-container">
         <h1 class="fancyHeading">All posts</h1>
         <div class="post">
             <?php
-            
+
             // Loops through each post and displays them. + a button alterts user to sign in, if they want to see more.
             while ($row = $results->fetchArray(SQLITE3_ASSOC)) {
 
