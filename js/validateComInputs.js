@@ -1,41 +1,39 @@
 // This is the file for client-side validation for the comment-form.
 
+// An event listener that awaits that the complete singularPost page is loaded.
+// When the page is loaded, it will try to fetch the comment-forms data and it's form messages.
 document.addEventListener("DOMContentLoaded", function () {
-    console.log("✅ DOM fully loaded");
     const commentForm = document.getElementById("comment-form");
     const formMsg = document.getElementById("form-message");
 
-    console.log("🧪postForm =", commentForm);
-    console.log("🧪 formMsg =", formMsg);
-
+    // Since I include this script in the layout, I'll need to make sure the page actually sends a comment-form, or else an 
+    // error will occur in the console. Since it cannot find the form named "comment-form" anywhere else.
     if (!commentForm) return;
 
+    // An event listener that awaits the submit btn in the comment-form
     commentForm.addEventListener("submit", function (e) {
-        console.log("🚀 Submit event triggered");
-        let commentText = commentForm["commentText"].value;
+        let commentText = commentForm["commentText"].value; // Assigns the value of the comment-input to a new variable I can use in JS.
 
+        // Creates an array that will contain all the error messages.
         let validationErrors = [];
 
-        console.log("✏️ Kommentarvärde:", commentText);
-        console.log("📏 Längd:", commentText.length);
-
+        // If the user input, is empty, push an error message into the validationError array.
         if (commentText.trim().length <= 0) {
-            console.log("🧪 Detekterat: tom kommentar");
             validationErrors.push("You must write a comment, to publish a comment!");
         }
 
+        // If the user input, is longer than 500 characters, push an error message into the validationError array.
         if (commentText.trim().length > 500) {
             validationErrors.push("The text field cannot be longer than 500 characters!");
 
         }
 
-        if (validationErrors.trim().length > 0) {
+        // If the validationError is non-empty prevent submit of comment-form, and display form-message.
+        if (validationErrors.length > 0) {
             e.preventDefault();
-            console.log("❌ Validation failed:", validationErrors);
-            formMsg.innerHTML = validationErrors.map(err => `* ${err}`).join("<br>");
+            formMsg.innerHTML = validationErrors.map(err => `* ${err}`).join("<br>"); // Gives the format (* error 1 * error 2 etc.)
         } else {
-            console.log("✅ Validation passed");
-            formMsg.innerHTML = "";
+            formMsg.innerHTML = ""; // If no errors occured in the array, the form-message will be empty, and the submit will be successful.
         }
 
     });
